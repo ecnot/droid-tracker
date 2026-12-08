@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Droid Tracker</title>
+<meta name="claude:search" content="A rebirth checklist for the Fortnite Star Wars Droid Tycoon. Pick one of six paths, tick the droid tiers and Kyber colours you own for each of the 50 rebirths, and see what to get next, what is safe to sell and which fusion droids to make. Comes in orange, purple, blue and a light glass theme. Also known as a progress tracker or rebirth guide.">
 <script>try{var t=JSON.parse(localStorage.getItem("droidTrackerV3")||"{}").theme;document.documentElement.dataset.theme=["orange","purple","blue","glass"].includes(t)?t:"purple"}catch(e){document.documentElement.dataset.theme="purple"}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23120d0a%27/%3E%3Cg%20fill=%27none%27%20stroke=%27%23ff8a3d%27%20stroke-width=%276%27%20stroke-linecap=%27round%27%3E%3Cpath%20d=%27M16%2026A17%2017%200%200%201%2046%2022%27/%3E%3Cpath%20d=%27M48%2038A17%2017%200%200%201%2018%2042%27/%3E%3C/g%3E%3Cpath%20fill=%27%23ff8a3d%27%20d=%27M32%2023l2.8%206.2L41%2032l-6.2%202.8L32%2041l-2.8-6.2L23%2032l6.2-2.8z%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -274,6 +275,31 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 :root[data-theme="glass"] .ddi.sel{background:rgba(10,132,255,.14);color:#0a5fd6}
 :root[data-theme="glass"] .go.rdy{background:linear-gradient(135deg,rgba(10,132,255,.2),rgba(90,200,250,.3));color:#0a5fd6;border:1px solid rgba(10,132,255,.4);animation:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 3px rgba(10,100,230,.14)}
 
+
+.kd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;box-shadow:0 0 0 1px #0005}
+.kG{background:#3ddc5f}.kB{background:#3da5ff}.kP{background:#a45cff}.kY{background:#ffd83a}
+.kcp{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;font-weight:700;color:var(--mut)}.kcp span{margin-right:auto}
+.kcp .kb{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid transparent;opacity:.55;box-shadow:inset 0 -3px 5px #0004,inset 0 2px 3px #fff6}
+.kcp .kb.on{opacity:1;border-color:var(--tx);box-shadow:0 0 0 2px var(--card),inset 0 -3px 5px #0004,inset 0 2px 3px #fff6}
+.hrt{flex:1;min-width:280px;max-width:380px}.hrt .tiers{min-width:0;max-width:none}
+.fz{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}.fzl{color:var(--acc);text-transform:uppercase;letter-spacing:.5px;font-size:10px;font-weight:800;margin-right:2px}
+.ing{display:inline-flex;align-items:center;gap:6px;background:var(--in);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-weight:700;font-size:12px;color:var(--tx)}.ing i{width:7px;height:7px;border-radius:50%}.ing b{color:var(--gold)}
+.fp{margin-left:auto;color:var(--ok);font-weight:800;font-size:12px}
+.ingbox{display:flex;flex-wrap:wrap;gap:8px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px}
+.fc{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.fc.fd{opacity:.6}
+.fh{display:flex;align-items:center;gap:10px}.fn{background:var(--acc2);color:#fff;border-radius:8px;padding:4px 9px;font-weight:800;font-size:13px}
+.fm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fm b{font-size:18px}
+.nxb{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:800}
+.fi{display:flex;flex-wrap:wrap;gap:6px}.fc .route{margin:0}
+.fzb{align-self:flex-start;font-weight:700;font-size:12px;padding:6px 12px}.fzb.on{background:#17462c;border-color:#2f9d62;color:#8ff0b6}
+.cr{text-transform:none}
+.fnote{color:var(--mut);font-size:13px;margin:4px 4px 0}
+:root[data-theme="glass"] .fc{background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.3) 55%,rgba(255,255,255,.5));box-shadow:var(--gs)}
+:root[data-theme="glass"] .ing{background:rgba(255,255,255,.85);border-color:rgba(30,50,110,.14)}
+:root[data-theme="glass"] .ingbox{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.88);box-shadow:var(--gs)}
+:root[data-theme="glass"] .kcp .kb.on{border-color:#1b2a4a;box-shadow:0 0 0 2px #fff,inset 0 -3px 5px #0003,inset 0 2px 3px #fff8}
+:root[data-theme="glass"] .fzb.on{background:rgba(52,199,89,.22);border-color:rgba(52,199,89,.6);color:#16743a}
+:root[data-theme="glass"] .nxb{color:#0a5fd6;background:rgba(10,132,255,.14)}
 </style>
 </head>
 <body>
@@ -281,7 +307,7 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
  <div class="row"><div class="row" style="justify-content:flex-start"><div class="logo" role="img" aria-label="Droid Tracker"><svg class="lgi" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M16 26A17 17 0 0 1 46 22"/><path d="M48 38A17 17 0 0 1 18 42"/></g><path fill="currentColor" d="M32 23l2.8 6.2L41 32l-6.2 2.8L32 41l-2.8-6.2L23 32l6.2-2.8z"/></svg><div class="lgw"><span class="lgd">DROID</span><span class="lgt">TRACKER</span><svg class="lgk" aria-hidden="true"><defs><mask id="lgm"><rect width="100%" height="100%" fill="#fff"/><text x="8" y="50%" dominant-baseline="central" fill="#000">TRACKER</text></mask></defs><rect width="100%" height="100%" rx="3" fill="#16213b" mask="url(#lgm)"/></svg></div></div><div id="pathDd"></div></div><div class="tools"><button id="jumpSell" data-jsell="1" style="display:none"></button><div class="sws" id="sw"></div><div class="scl"><button data-scale="-1" title="Smaller">A&minus;</button><button data-scale="1" title="Bigger">A+</button></div><button id="reset" style="color:#ff6a6a">&#8635; Reset path</button></div></div>
  <div class="hero" id="hero"></div>
  <div id="lookBox"></div>
- <div class="tabs"><button data-v="up">Rebirths</button><button data-v="all">All droids</button><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search droid, rarity or tier..." title="Tip: use * or ? as wildcards, e.g. r? finds R2 to R9"><div class="stip" id="stip" role="status"><b>Tip:</b> use <code>*</code> for any letters and <code>?</code> for a single character. <code>r?</code> finds R2 to R9, <code>b2*</code> finds every B2 droid.<br><button type="button" data-tip="1">Got it</button></div><button type="button" id="qx" class="qx" data-qx="1" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label class="cb" style="margin-left:auto"><input type="checkbox" id="cc"> Chip costs</label><div class="seg2" id="cm"><button data-cm="next" title="Cost to reach the next tier you need">Next</button><button data-cm="last" title="Cost to reach the highest tier you will need">Max</button></div></div>
+ <div class="tabs"><button data-v="up">Rebirths</button><button data-v="all">All droids</button><button data-v="fus">Fusion</button><div class="srch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search droid, rarity, tier or colour..." title="Tip: use * or ? as wildcards, e.g. r? finds R2 to R9"><div class="stip" id="stip" role="status"><b>Tip:</b> use <code>*</code> for any letters and <code>?</code> for a single character. <code>r?</code> finds R2 to R9, <code>b2*</code> finds every B2 droid.<br><button type="button" data-tip="1">Got it</button></div><button type="button" id="qx" class="qx" data-qx="1" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label class="cb" style="margin-left:auto"><input type="checkbox" id="cc"> Chip costs</label><div class="seg2" id="cm"><button data-cm="next" title="Cost to reach the next tier you need">Next</button><button data-cm="last" title="Cost to reach the highest tier you will need">Max</button></div></div>
  
  <div id="out"></div>
  <div id="sellBox"></div>
@@ -291,202 +317,297 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 <button id="toTop" class="totop" data-top="1" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
 <script>
 const TN=["Base","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"],AB=["BAS","GLD","DIA","RNB","BES","GAL","STL","KYB"],CD={DF:0,GD:1,DM:2,RB:3,BK:4,GL:5,ST:6,KY:7};
-const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K||PIT:DF,DRK-1 PROBE:DF,CB:DF
-2|150K||BAL-CORE:DF,BDX EXPLORER:DF,2BB:DF
-3|975K||B-U4D:DF,A-LT:DF,R9:GD
+const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
+2|150K|BAL-CORE|BDX EXPLORER:DF,2BB:DF,BAL-CORE:DF
+3|975K||A-LT:DF,B-U4D:DF,R9:GD
 4|2.95M||ARG:GD,B1 SECURITY:GD,GROUNDMECH:DF
-5|5.35M||B-U4D:GD,HOV-R:GD,R9:DM
-6|9.85M||ARG:DM,A-LT:DM,GROUNDMECH:GD
-7|14.5M||B-U4D:DM,B1 SECURITY:DM,BB:GD
-8|36M||HOV-R:DM,LO:GD,UTIL-TEC:GD
-9|89M||R6:GD,TRAK-R:GD,GROUNDMECH:RB
-10|220M||STRIKE-ORB:GD,LO:RB,HAUL-R:RB
+5|5.35M|R9|B-U4D:GD,HOV-R:GD,R9:DM
+6|9.85M|ARG|GROUNDMECH:GD,ARG:DM,A-LT:DM
+7|14.5M|B1 SECURITY, B-U4D|BB:GD,B1 SECURITY:DM,B-U4D:DM
+8|36M|UTIL-TEC, HOV-R|UTIL-TEC:GD,LO:GD,HOV-R:DM
+9|89M|TRAK-R|GROUNDMECH:RB,R6:GD,TRAK-R:GD
+10|220M|*|LO:RB,HAUL-R:RB,STRIKE-ORB:GD
 11|550M||AMP WALKER:RB,B1 HEAVY:RB,BB9:DF
-12|1.36B||MONO-WLKR:DF,MECHA-DROID:DF,PROTO-ROLLER:GD
-13|3.4B||B2-RP:DF,CYCLO-GRAV:DF,R7:DF
-14|8.45B||OPTI-STRK:DF,MECHA-DROID:GD,MONO-WLKR:GD
-15|21B||B2-RP:GD,R7:GD,BB9:GD
-16|52B||OPTI-STRK:GD,PROTO-ROLLER:DM,MONO-WLKR:DM
-17|130B||MECHA-DROID:DM,CYCLO-GRAV:DM,B2-RP:DM
-18|325B||R7:DM,BB9:DM,MONO-WLKR:RB
-19|810B||PROTO-ROLLER:RB,CYCLO-GRAV:RB,B2-RP:RB
-20|2T||MECHA-DROID:RB,OPTI-STRK:RB,R7:RB
-21|3T||GROUNDMECH:BK,ORB-WALKER:BK,BB:BK
-22|4.5T||AMP WALKER:BK,B1 HEAVY:BK,PROTO-ROLLER:BK
-23|6T||MONO-WLKR:BK,OPTI-STRK:BK,R7:BK
-24|9T||CYCLO-GRAV:BK,BB9:BK,MO-TRAK:DF
+12|1.36B||PROTO-ROLLER:GD,MONO-WLKR:DF,MECHA-DROID:DF
+13|3.4B||R7:DF,CYCLO-GRAV:DF,B2-RP:DF
+14|8.45B||OPTI-STRK:DF,MONO-WLKR:GD,MECHA-DROID:GD
+15|21B||B2-RP:GD,BB9:GD,R7:GD
+16|52B||OPTI-STRK:GD,MONO-WLKR:DM,PROTO-ROLLER:DM
+17|130B||B2-RP:DM,CYCLO-GRAV:DM,MECHA-DROID:DM
+18|325B||BB9:DM,R7:DM,MONO-WLKR:RB
+19|810B||B2-RP:RB,CYCLO-GRAV:RB,PROTO-ROLLER:RB
+20|2T||R7:RB,OPTI-STRK:RB,MECHA-DROID:RB
+21|3T||BB:BK,ORB-WALKER:BK,GROUNDMECH:BK
+22|4.5T|AMP WALKER|AMP WALKER:BK,B1 HEAVY:BK,PROTO-ROLLER:BK
+23|6T|OPTI-STRK|OPTI-STRK:BK,MONO-WLKR:BK,R7:BK
+24|9T||BB9:BK,CYCLO-GRAV:BK,MO-TRAK:DF
 25|13.5T||B2-RP:BK,IG:DF,DRFT-R:GD
-26|21T||CYCLENS:GD,LOADLIFTER:DM,RIC-1200:RB
-27|32T||KX:DM,TRI-TEK:RB,SNOW MOUSE:BK
-28|45T||PROTO-ROLLER:GL,MO-TRAK:RB,DRFT-R:BK
-29|68T||MECHA-DROID:GL,MONO-WLKR:GL,IG:BK
-30|100T||B2-RP:GL,CYCLENS:BK,LOADLIFTER:GL
-31|150T||SEN-TRI:ST,PROTO-ROLLER:BK,KX:BK
-32|230T||OPTI-POD:GL,ORB-WALKER:GL,RIC:BK
-33|345T||B1 HEAVY:ST,CYCLO-GRAV:GL,DRFT-R:GL
+26|21T|RIC-1200|CYCLENS:GD,LOADLIFTER:DM,RIC-1200:RB
+27|32T|TRI-TEK|KX:DM,TRI-TEK:RB,SNOW MOUSE:BK
+28|45T|MO-TRAK|MO-TRAK:RB,DRFT-R:BK,PROTO-ROLLER:GL
+29|68T|MONO-WLKR, MECHA-DROID|IG:BK,MONO-WLKR:GL,MECHA-DROID:GL
+30|100T|B2-RP, LOADLIFTER|CYCLENS:BK,B2-RP:GL,LOADLIFTER:GL
+31|150T|SEN-TRI, KX|SEN-TRI:ST,PROTO-ROLLER:BK,KX:BK
+32|230T|*|ORB-WALKER:GL,OPTI-POD:GL,RIC:BK
+33|345T|CYCLO-GRAV|B1 HEAVY:ST,CYCLO-GRAV:GL,DRFT-R:GL
 34|520T||GROUNDMECH:ST,BB:ST,CYCLENS:GL
-35|778T||BB9:ST,SNOW MOUSE:ST,IG:ST
-36|1.2Qa||BDX EXPLORER:KY,A-LT:KY,2BB:KY
-37|2.5Qa||GROUNDMECH:KY,B1 HEAVY:KY,BB:KY
-38|4.5Qa||R6:KY,R2:KY,BB9:KY
-39|8Qa||PROTO-ROLLER:KY,R7:KY,IG:KY
-40|15Qa||SNOW MOUSE:KY,CYCLENS:KY,DRFT-R:KY`},{id:"p2",name:"Path 2",raw:`1|10K||MOUSE:DF,GONK:DF,ID10:DF
-2|150K||ROLL-R:DF,SENATE HOVERCAM:DF,NAV-EX:DF
-3|975K||BDX EXPLORER:DF,VECT-ARM:DF,R4:DF
-4|2.95M||BAL-CORE:DF,2BB:DF,ORB-WALKER:DF
-5|5.35M||VECT-ARM:GD,NAV-EX:GD,R4:GD
-6|9.85M||BAL-CORE:DM,2BB:DM,GUNRUNNER:DF
-7|14.5M||ROLL-R:DM,BDX EXPLORER:DM,R2:GD
-8|36M||R4:DM,GUNRUNNER:GD,B2 SUPER:GD
-9|89M||NAV-EX:RB,AMP WALKER:GD,STRIKE-ORB:GD
-10|220M||VECT-ARM:RB,B2 SUPER:DM,R2:DM
-11|550M||BAL-CORE:RB,B2 HEAVY:DM,STRIKE-ORB:DM
-12|1.36B||R2:RB,ORB-WALKER:RB,BB9:DF
-13|3.4B||B2 SUPER:RB,PROTO-ROLLER:DF,MECHA-DROID:DF
+35|778T||BB9:ST,IG:ST,SNOW MOUSE:ST
+36|1.2Qa|*|BDX EXPLORER:KY,2BB:KY,A-LT:KY
+37|2.5Qa|*|B1 HEAVY:KY,GROUNDMECH:KY,BB:KY
+38|4.5Qa|*|R2:KY,R6:KY,BB9:KY
+39|8Qa|*|R7:KY,PROTO-ROLLER:KY,IG:KY
+40|15Qa|*|SNOW MOUSE:KY,DRFT-R:KY,CYCLENS:KY
+41|25Qa|SKM-MR, TDA|SKM-MR:ST,SEN-TRI:GL,TDA:KY/G
+42|42Qa|*|HV-EE:ST,LNG-SHOT:KY/G,PLNK:KY/G
+43|70Qa|*|ARM-CORE:ST,GUNRUNNER:KY/G,ECG:KY/B
+44|115Qa|*|FUS-3:KY/G,EGL:KY/B,LEP:KY/B
+45|190Qa|*|SRV-O:ST,B2 HEAVY:KY/B,HAUL-R:KY/P
+46|310Qa|*|RO-TOR:KY/G,PZ:KY/B,MPH:KY/P
+47|500Qa|*|BI-BIT:KY/B,STRIKE-ORB:KY/P,TRI-TEK:KY/P
+48|800Qa|*|STRD-3:KY/B,UTIL-TEC:KY/P,SEN-TRI:KY/Y
+49|1.30Qt|*|OPT-AR:KY/P,B2 SUPER:KY/P,TRAK-R:KY/Y
+50|2.10Qt|*|N-UL:KY/P,J09-4MN:KY/Y,RIC-1200:KY/Y`,rec:`41|SKM-MR|SNOW MOUSE + A-LT + A-LT|152
+42|HV-EE|J09-4MN + BB9 + BB9|73
+43|ARM-CORE|B2 HEAVY + ARG + ARG|115
+44|FUS-3|R7 + B-U4D + B-U4D|60
+45|SRV-O|RIC-1200 + B1 HEAVY + B1 HEAVY|96
+46|RO-TOR|BB9 + B1 BATTLE + PIT|73
+47|BI-BIT|EGL + R9 + R9|220
+48|STRD-3|MPH + SENATE HOVERCAM + SENATE HOVERCAM|44
+49|OPT-AR|B2 SUPER + R2 + R2|157
+50|N-UL|BB + GUNRUNNER + B1 HEAVY|63`},{id:"p2",name:"Path 2",raw:`1|10K|*|MOUSE:DF,GONK:DF,ID10:DF
+2|150K|SENATE HOVERCAM|ROLL-R:DF,NAV-EX:DF,SENATE HOVERCAM:DF
+3|975K||R4:DF,VECT-ARM:DF,BDX EXPLORER:GD
+4|2.95M||2BB:GD,BAL-CORE:GD,ORB-WALKER:DF
+5|5.35M||R4:GD,VECT-ARM:GD,NAV-EX:GD
+6|9.85M|2BB|GUNRUNNER:DF,2BB:DM,BAL-CORE:DM
+7|14.5M|ROLL-R, BDX EXPLORER|ROLL-R:DM,BDX EXPLORER:DM,R2:GD
+8|36M||R4:DM,B2 SUPER:GD,GUNRUNNER:GD
+9|89M|NAV-EX|NAV-EX:RB,STRIKE-ORB:GD,AMP WALKER:GD
+10|220M|VECT-ARM|VECT-ARM:RB,R2:DM,B2 SUPER:DM
+11|550M|BAL-CORE|STRIKE-ORB:DM,B2 HEAVY:DM,BAL-CORE:RB
+12|1.36B||ORB-WALKER:RB,R2:RB,BB9:DF
+13|3.4B||B2 SUPER:RB,MECHA-DROID:DF,PROTO-ROLLER:DF
 14|8.45B||B2 HEAVY:RB,B2-RP:DF,R7:GD
-15|21B||STRIKE-ORB:RB,PROTO-ROLLER:GD,BB9:GD
-16|52B||AMP WALKER:RB,MECHA-DROID:GD,B2-RP:DM
-17|130B||OPTI-POD:RB,MONO-WLKR:GD,R7:DM
-18|325B||UTIL-TEC:RB,PROTO-ROLLER:DM,BB9:DM
-19|810B||MECHA-DROID:DM,B2-RP:RB,R7:RB
-20|2T||MONO-WLKR:RB,CYCLO-GRAV:RB,OPTI-STRK:RB
-21|3T||LO:BK,HAUL-R:BK,R6:BK
-22|4.5T||SEN-TRI:BK,STRIKE-ORB:BK,PROTO-ROLLER:BK
-23|6T||B2-RP:BK,CYCLO-GRAV:BK,BB9:BK
-24|9T||B2-RP:BK,OPTI-STRK:BK,SNOW MOUSE:DF
-25|13.5T||MONO-WLKR:BK,RIC-1200:DF,TRI-TEK:GD
-26|21T||KX:GD,DRFT-R:DM,IG:RB
-27|32T||LEP:DM,LOADLIFTER:RB,MO-TRAK:BK
-28|45T||MECHA-DROID:GL,SNOW MOUSE:RB,TRI-TEK:BK
-29|68T||CYCLO-GRAV:GL,R7:GL,RIC:BK
-30|100T||OPTI-STRK:GL,KX:BK,DRFT-R:GL
+15|21B||STRIKE-ORB:RB,BB9:GD,PROTO-ROLLER:GD
+16|52B|AMP WALKER|B2-RP:DM,AMP WALKER:RB,MECHA-DROID:GD
+17|130B|OPTI-POD|OPTI-POD:RB,R7:DM,MONO-WLKR:GD
+18|325B|UTIL-TEC|UTIL-TEC:RB,BB9:DM,PROTO-ROLLER:DM
+19|810B||MECHA-DROID:DM,R7:RB,B2-RP:RB
+20|2T||MONO-WLKR:RB,OPTI-STRK:RB,CYCLO-GRAV:RB
+21|3T|HAUL-R|LO:BK,R6:BK,HAUL-R:BK
+22|4.5T|*|SEN-TRI:BK,STRIKE-ORB:BK,PROTO-ROLLER:BK
+23|6T|BB9|BB9:BK,CYCLO-GRAV:BK,B2-RP:BK
+24|9T||OPTI-STRK:BK,B2-RP:BK,SNOW MOUSE:DF
+25|13.5T|MONO-WLKR, RIC-1200|MONO-WLKR:BK,TRI-TEK:GD,RIC-1200:DF
+26|21T|IG|KX:GD,DRFT-R:DM,IG:RB
+27|32T|MO-TRAK|LEP:DM,LOADLIFTER:RB,MO-TRAK:BK
+28|45T|SNOW MOUSE, TRI-TEK|SNOW MOUSE:RB,TRI-TEK:BK,MECHA-DROID:GL
+29|68T||RIC:BK,CYCLO-GRAV:GL,R7:GL
+30|100T||KX:BK,OPTI-STRK:GL,DRFT-R:GL
 31|150T||B2 SUPER:ST,B2-RP:BK,LOADLIFTER:BK
-32|230T||GUNRUNNER:GL,B1 HEAVY:GL,LEP:BK
-33|345T||R2:ST,OPTI-STRK:GL,KX:GL
-34|520T||LO:ST,R6:ST,RIC:GL
-35|778T||R7:ST,CYCLENS:ST,DRFT-R:ST
-36|1.2Qa||B1 SECURITY:KY,R9:KY,R4:KY
-37|2.5Qa||LO:KY,ORB-WALKER:KY,TRAK-R:KY
-38|4.5Qa||B2 HEAVY:KY,B2 SUPER:KY,B2-RP:KY
-39|8Qa||MECHA-DROID:KY,CYCLO-GRAV:KY,KX:KY
-40|15Qa||LEP:KY,LOADLIFTER:KY,RIC:KY`},{id:"p3",name:"Path 3",raw:`1|10K||GONK:DF,PIT:DF,MOUSE:DF
-2|150K||R3:DF,SENATE HOVERCAM:DF,2BB:DF
-3|975K||R5:DF,R8:DF,R4:DF
-4|2.95M||B1 BATTLE:GD,B1 SECURITY:GD,R9:GD
-5|5.35M||R3:GD,SENATE HOVERCAM:GD,2BB:GD
-6|9.85M||R5:DM,BDX EXPLORER:DM,R4:DM
-7|14.5M||B1 BATTLE:DM,R8:DM,R9:DM
-8|36M||R3:RB,B1 SECURITY:RB,2BB:RB
-9|89M||R5:RB,BDX EXPLORER:RB,R4:RB
-10|220M||SENATE HOVERCAM:RB,GROUNDMECH:DF,TRAK-R:DF
-11|550M||B2 SUPER:DF,B2 HEAVY:DF,UTIL-TEC:DF
-12|1.36B||BAL-CORE:RB,GROUNDMECH:GD,TRAK-R:GD
-13|3.4B||B2 SUPER:RB,PROTO-ROLLER:DF,MECHA-DROID:DF
+32|230T|GUNRUNNER, B1 HEAVY|GUNRUNNER:GL,B1 HEAVY:GL,LEP:BK
+33|345T|R2, OPTI-STRK|R2:ST,OPTI-STRK:GL,KX:GL
+34|520T|R6|R6:ST,LO:ST,RIC:GL
+35|778T|*|R7:ST,DRFT-R:ST,CYCLENS:ST
+36|1.2Qa|*|B1 SECURITY:KY,R4:KY,R9:KY
+37|2.5Qa|*|LO:KY,TRAK-R:KY,ORB-WALKER:KY
+38|4.5Qa|*|B2 SUPER:KY,B2 HEAVY:KY,B2-RP:KY
+39|8Qa|*|MECHA-DROID:KY,CYCLO-GRAV:KY,KX:KY
+40|15Qa|*|RIC:KY,LOADLIFTER:KY,LEP:KY
+41|25Qa|X-ONK, LOM|X-ONK:GL,LNG-SHOT:ST,LOM:KY/G
+42|42Qa|*|QIK-BIT:ST,EGL:KY/G,J09-4MN:KY/G
+43|70Qa|*|OPT-AR:ST,BB:KY/G,LNG-SHOT:KY/B
+44|115Qa|*|BI-BIT:KY/G,SEN-TRI:KY/B,KT:KY/B
+45|190Qa|*|LOW-MO:ST,PLNK:KY/B,CYCLENS:KY/P
+46|310Qa|*|KL-NK:KY/G,HAUL-R:KY/B,ECG:KY/P
+47|500Qa|*|N-UL:KY/B,MO-TRAK:KY/P,RIC-1200:KY/P
+48|800Qa|*|AX-L:KY/B,GROUNDMECH:KY/P,IG:KY/Y
+49|1.30Qt|*|STRD-3:KY/P,OPTI-POD:KY/P,B1 HEAVY:KY/Y
+50|2.10Qt|*|RO-TOR:KY/P,UTIL-TEC:KY/Y,MPH:KY/Y`,rec:`41|X-ONK|KX + KX + GONK|66
+42|QIK-BIT|BB9 + GROUNDMECH + GROUNDMECH|84
+43|OPT-AR|B2 SUPER + R2 + R2|157
+44|BI-BIT|EGL + R9 + R9|220
+45|LOW-MO|LOADLIFTER + A-LT + A-LT|70
+46|KL-NK|RIC + PZ + PZ|37
+47|N-UL|BB + GUNRUNNER + B1 HEAVY|63
+48|AX-L|IG + IG + MPH|106
+49|STRD-3|MPH + SENATE HOVERCAM + SENATE HOVERCAM|44
+50|RO-TOR|BB9 + B1 BATTLE + PIT|73`},{id:"p3",name:"Path 3",raw:`1|10K|*|MOUSE:DF,PIT:DF,GONK:DF
+2|150K||2BB:DF,R3:DF,SENATE HOVERCAM:DF
+3|975K||R4:DF,R5:DF,R8:DF
+4|2.95M||R9:GD,B1 BATTLE:GD,B1 SECURITY:GD
+5|5.35M||2BB:GD,R3:GD,SENATE HOVERCAM:GD
+6|9.85M||BDX EXPLORER:DM,R4:DM,R5:DM
+7|14.5M|*|R8:DM,R9:DM,B1 BATTLE:DM
+8|36M|*|B1 SECURITY:RB,R3:RB,2BB:RB
+9|89M|*|BDX EXPLORER:RB,R4:RB,R5:RB
+10|220M||TRAK-R:DF,GROUNDMECH:DF,SENATE HOVERCAM:RB
+11|550M||B2 HEAVY:DF,B2 SUPER:DF,UTIL-TEC:DF
+12|1.36B|BAL-CORE|TRAK-R:GD,GROUNDMECH:GD,BAL-CORE:RB
+13|3.4B||B2 SUPER:RB,MECHA-DROID:DF,PROTO-ROLLER:DF
 14|8.45B||B2 HEAVY:RB,B2-RP:DF,R7:GD
-15|21B||STRIKE-ORB:RB,PROTO-ROLLER:GD,BB9:GD
-16|52B||AMP WALKER:RB,MECHA-DROID:GD,B2-RP:DM
-17|130B||OPTI-POD:RB,MONO-WLKR:GD,R7:DM
-18|325B||UTIL-TEC:RB,PROTO-ROLLER:DM,BB9:DM
-19|810B||MECHA-DROID:DM,B2-RP:RB,R7:RB
-20|2T||MONO-WLKR:RB,CYCLO-GRAV:RB,OPTI-STRK:RB
-21|3T||OPTI-POD:BK,B2 SUPER:BK,R2:BK
-22|4.5T||GUNRUNNER:BK,LNG-SHOT:BK,B2-RP:BK
-23|6T||MECHA-DROID:BK,MONO-WLKR:BK,CYCLO-GRAV:BK
-24|9T||B2-RP:BK,BB9:BK,RIC:DF
+15|21B||STRIKE-ORB:RB,BB9:GD,PROTO-ROLLER:GD
+16|52B||AMP WALKER:RB,B2-RP:DM,MECHA-DROID:GD
+17|130B||OPTI-POD:RB,R7:DM,MONO-WLKR:GD
+18|325B||UTIL-TEC:RB,BB9:DM,PROTO-ROLLER:DM
+19|810B||MECHA-DROID:DM,R7:RB,B2-RP:RB
+20|2T||MONO-WLKR:RB,OPTI-STRK:RB,CYCLO-GRAV:RB
+21|3T|OPTI-POD, R2|B2 SUPER:BK,OPTI-POD:BK,R2:BK
+22|4.5T|GUNRUNNER|GUNRUNNER:BK,LNG-SHOT:BK,B2-RP:BK
+23|6T|CYCLO-GRAV|MONO-WLKR:BK,MECHA-DROID:BK,CYCLO-GRAV:BK
+24|9T|B2-RP|BB9:BK,B2-RP:BK,RIC:DF
 25|13.5T||PROTO-ROLLER:BK,LOADLIFTER:DF,MO-TRAK:GD
-26|21T||LEP:GD,TRI-TEK:DM,SNOW MOUSE:RB
+26|21T|SNOW MOUSE|LEP:GD,TRI-TEK:DM,SNOW MOUSE:RB
 27|32T||RIC-1200:DM,IG:RB,DRFT-R:BK
-28|45T||BB9:GL,RIC:RB,MO-TRAK:BK
-29|68T||MECHA-DROID:GL,OPTI-STRK:GL,IG:BK
-30|100T||R7:GL,LEP:BK,DRFT-R:GL
-31|150T||B2 HEAVY:ST,MECHA-DROID:BK,RIC-1200:BK
-32|230T||GROUNDMECH:GL,BB:GL,MO-TRAK:BK
-33|345T||TRAK-R:ST,MONO-WLKR:GL,LOADLIFTER:GL
-34|520T||B2 SUPER:ST,ORB-WALKER:ST,LEP:GL
-35|778T||PROTO-ROLLER:ST,RIC:ST,KX:ST
-36|1.2Qa||B-U4D:KY,SENATE HOVERCAM:KY,ARG:KY
-37|2.5Qa||AMP WALKER:KY,STRIKE-ORB:KY,UTIL-TEC:KY
-38|4.5Qa||LNG-SHOT:KY,HAUL-R:KY,OPTI-STRK:KY
-39|8Qa||MONO-WLKR:KY,BB9:KY,RIC-1200:KY
-40|15Qa||IG:KY,TRI-TEK:KY,MO-TRAK:KY`},{id:"p4",name:"Path 4",raw:`1|10K||PIT:DF,DRK-1 PROBE:DF,ID10:DF
-2|150K||R3:DF,SENATE HOVERCAM:DF,2BB:DF
-3|975K||R8:GD,R5:GD,R4:DF
-4|2.95M||B1 BATTLE:GD,B1 SECURITY:GD,R9:GD
-5|5.35M||R3:GD,SENATE HOVERCAM:GD,2BB:GD
-6|9.85M||R5:DM,BDX EXPLORER:DM,R4:DM
-7|14.5M||B1 BATTLE:DM,R8:DM,R9:DM
-8|36M||R3:RB,B1 SECURITY:RB,2BB:RB
-9|89M||R5:RB,BDX EXPLORER:RB,R4:RB
-10|220M||SENATE HOVERCAM:RB,GROUNDMECH:DF,TRAK-R:DF
-11|550M||B2 SUPER:DF,B2 HEAVY:DF,UTIL-TEC:DF
+28|45T||RIC:RB,MO-TRAK:BK,BB9:GL
+29|68T||IG:BK,MECHA-DROID:GL,OPTI-STRK:GL
+30|100T|R7, DRFT-R|LEP:BK,R7:GL,DRFT-R:GL
+31|150T|B2 HEAVY, MECHA-DROID|B2 HEAVY:ST,MECHA-DROID:BK,RIC-1200:BK
+32|230T|GROUNDMECH, BB|GROUNDMECH:GL,BB:GL,MO-TRAK:BK
+33|345T|TRAK-R, LOADLIFTER|TRAK-R:ST,MONO-WLKR:GL,LOADLIFTER:GL
+34|520T|*|ORB-WALKER:ST,B2 SUPER:ST,LEP:GL
+35|778T|*|PROTO-ROLLER:ST,KX:ST,RIC:ST
+36|1.2Qa|*|ARG:KY,SENATE HOVERCAM:KY,B-U4D:KY
+37|2.5Qa|*|STRIKE-ORB:KY,AMP WALKER:KY,UTIL-TEC:KY
+38|4.5Qa|*|HAUL-R:KY,LNG-SHOT:KY,OPTI-STRK:KY
+39|8Qa|*|MONO-WLKR:KY,BB9:KY,RIC-1200:KY
+40|15Qa|*|MO-TRAK:KY,TRI-TEK:KY,IG:KY
+41|25Qa|*|AXI-POD:GL,SEN-TRI:ST,TDA:KY/G
+42|42Qa|*|STRD-3:ST,R6:KY/G,LO:KY/G
+43|70Qa|*|SCRP-R:ST,B1 HEAVY:KY/G,J09-4MN:KY/B
+44|115Qa|*|SRV-O:KY/G,MPH:KY/B,OPTI-POD:KY/B
+45|190Qa|*|FUS-3:ST,EGL:KY/B,GUNRUNNER:KY/P
+46|310Qa|*|ORB-XL:KY/G,KT:KY/B,R2:KY/P
+47|500Qa|*|RIV-3T:KY/B,SNOW MOUSE:KY/P,CYCLENS:KY/P
+48|800Qa|*|MO-TRO:KY/B,PLNK:KY/P,PZ:KY/Y
+49|1.30Qt|*|LOW-MO:KY/P,ORB-WALKER:KY/P,ECG:KY/Y
+50|2.10Qt|*|HV-EE:KY/P,BB:KY/Y,KX:KY/Y`,rec:`41|AXI-POD|RIC + R7 + BDX EXPLORER|135
+42|STRD-3|MPH + SENATE HOVERCAM + SENATE HOVERCAM|44
+43|SCRP-R|GROUNDMECH + R6 + GONK|260
+44|SRV-O|RIC-1200 + B1 HEAVY + B1 HEAVY|96
+45|FUS-3|R7 + B-U4D + B-U4D|60
+46|ORB-XL|B2-RP + GUNRUNNER + CB|84
+47|RIV-3T|KX + RIC + IG|75
+48|MO-TRO|ECG + A-LT + A-LT|88
+49|LOW-MO|LOADLIFTER + A-LT + A-LT|70
+50|HV-EE|J09-4MN + BB9 + BB9|73`},{id:"p4",name:"Path 4",raw:`1|10K|*|ID10:DF,PIT:DF,DRK-1 PROBE:DF
+2|150K||R3:DF,2BB:DF,SENATE HOVERCAM:DF
+3|975K||R4:DF,R5:GD,R8:GD
+4|2.95M||R9:GD,B1 BATTLE:GD,B1 SECURITY:GD
+5|5.35M||2BB:GD,R3:GD,SENATE HOVERCAM:GD
+6|9.85M||BDX EXPLORER:DM,R4:DM,R5:DM
+7|14.5M|*|R8:DM,R9:DM,B1 BATTLE:DM
+8|36M|*|B1 SECURITY:RB,R3:RB,2BB:RB
+9|89M|*|BDX EXPLORER:RB,R4:RB,R5:RB
+10|220M|SENATE HOVERCAM|TRAK-R:DF,GROUNDMECH:DF,SENATE HOVERCAM:RB
+11|550M||B2 HEAVY:DF,B2 SUPER:DF,UTIL-TEC:DF
 12|1.36B||BAL-CORE:RB,GROUNDMECH:GD,TRAK-R:GD
-13|3.4B||B2 SUPER:RB,PROTO-ROLLER:DF,MECHA-DROID:DF
+13|3.4B||B2 SUPER:RB,MECHA-DROID:DF,PROTO-ROLLER:DF
 14|8.45B||BAL-CORE:DM,GROUNDMECH:DM,TRAK-R:RB
 15|21B||B2 HEAVY:DM,B2 SUPER:RB,B2-RP:DF
-16|52B||UTIL-TEC:RB,BB9:DF,R7:GD
-17|130B||OPTI-STRK:DF,MECHA-DROID:GD,CYCLO-GRAV:GD
+16|52B|UTIL-TEC|UTIL-TEC:RB,BB9:DF,R7:GD
+17|130B||OPTI-STRK:DF,CYCLO-GRAV:GD,MECHA-DROID:GD
 18|325B||B2-RP:GD,BB9:GD,R7:DM
-19|810B||MECHA-DROID:DM,B2-RP:RB,R7:RB
-20|2T||MONO-WLKR:RB,CYCLO-GRAV:RB,OPTI-STRK:RB
-21|3T||GROUNDMECH:BK,AMP WALKER:BK,HAUL-R:BK
-22|4.5T||GUNRUNNER:BK,B2 SUPER:BK,STRIKE-ORB:BK
-23|6T||MONO-WLKR:BK,B2-RP:BK,CYCLO-GRAV:BK
-24|9T||PROTO-ROLLER:BK,MECHA-DROID:BK,MO-TRAK:DF
+19|810B||MECHA-DROID:DM,R7:RB,B2-RP:RB
+20|2T||MONO-WLKR:RB,OPTI-STRK:RB,CYCLO-GRAV:RB
+21|3T|HAUL-R|HAUL-R:BK,GROUNDMECH:BK,AMP WALKER:BK
+22|4.5T|B2 SUPER|GUNRUNNER:BK,STRIKE-ORB:BK,B2 SUPER:BK
+23|6T||MONO-WLKR:BK,CYCLO-GRAV:BK,B2-RP:BK
+24|9T|MECHA-DROID|MECHA-DROID:BK,PROTO-ROLLER:BK,MO-TRAK:DF
 25|13.5T||OPTI-STRK:BK,TRI-TEK:DF,DRFT-R:GD
 26|21T||CYCLENS:GD,LEP:DM,MO-TRAK:RB
 27|32T||RIC-1200:DM,SNOW MOUSE:RB,LOADLIFTER:BK
-28|45T||OPTI-STRK:GL,IG:RB,KX:BK
-29|68T||BB9:GL,R7:GL,TRI-TEK:BK
-30|100T||MONO-WLKR:GL,CYCLENS:BK,IG:GL
-31|150T||TRAK-R:ST,CYCLO-GRAV:BK,TRI-TEK:BK
-32|230T||R6:GL,R2:GL,IG:BK
-33|345T||B2 HEAVY:ST,BB9:GL,RIC-1200:GL
-34|520T||AMP WALKER:ST,STRIKE-ORB:ST,MO-TRAK:GL
-35|778T||B2-RP:ST,LEP:ST,LOADLIFTER:ST
-36|1.2Qa||BAL-CORE:KY,VECT-ARM:KY,NAV-EX:KY
-37|2.5Qa||GUNRUNNER:KY,OPTI-POD:KY,SEN-TRI:KY
-38|4.5Qa||GROUNDMECH:KY,B1 HEAVY:KY,R7:KY
-39|8Qa||PROTO-ROLLER:KY,B2-RP:KY,SNOW MOUSE:KY
-40|15Qa||KX:KY,CYCLENS:KY,DRFT-R:KY`},{id:"p5",name:"Path 5",raw:`1|10K||GONK:DF,MOUSE:DF,ID10:DF
-2|150K||IMPERIAL PROBE:GD,ROLL-R:DF,2BB:DF
-3|975K||VECT-ARM:DF,R4:DF,BDX EXPLORER:GD
-4|2.95M||B1 BATTLE:GD,B1 SECURITY:GD,R9:GD
-5|5.35M||R3:GD,BAL-CORE:GD,R4:GD
-6|9.85M||BDX EXPLORER:DM,2BB:DM,GUNRUNNER:DF
-7|14.5M||R5:DM,ROLL-R:DM,R2:GD
-8|36M||B1 BATTLE:DM,R8:DM,B2 SUPER:GD
-9|89M||NAV-EX:RB,AMP WALKER:GD,STRIKE-ORB:GD
-10|220M||IMPERIAL PROBE:BK,GROUNDMECH:DF,TRAK-R:DF
-11|550M||B2 SUPER:DF,B2 HEAVY:DF,UTIL-TEC:DF
-12|1.36B||BAL-CORE:RB,GROUNDMECH:GD,TRAK-R:GD
-13|3.4B||B2 HEAVY:GD,B2 SUPER:GD,R2:DM
-14|8.45B||GROUNDMECH:DM,TRAK-R:DM,UTIL-TEC:RB
-15|21B||B2 SUPER:DM,B2 HEAVY:DM,B2-RP:DF
-16|52B||BB9:DF,PROTO-ROLLER:GD,R7:GD
-17|130B||OPTI-STRK:DF,MECHA-DROID:GD,CYCLO-GRAV:GD
-18|325B||B2-RP:GD,BB9:GD,R7:DM
-19|810B||CYCLO-GRAV:DM,OPTI-STRK:DM,MECHA-DROID:RB
-20|2T||B2-RP:RB,R7:RB,BB9:RB
-21|3T||LO:BK,HAUL-R:BK,STRIKE-ORB:BK
-22|4.5T||GUNRUNNER:BK,SEN-TRI:BK,R6:BK
-23|6T||B2-RP:BK,CYCLO-GRAV:BK,BB9:BK
-24|9T||MONO-WLKR:BK,OPTI-STRK:BK,MO-TRAK:DF
+28|45T|OPTI-STRK|IG:RB,KX:BK,OPTI-STRK:GL
+29|68T||TRI-TEK:BK,R7:GL,BB9:GL
+30|100T|MONO-WLKR|CYCLENS:BK,MONO-WLKR:GL,IG:GL
+31|150T|*|TRAK-R:ST,CYCLO-GRAV:BK,TRI-TEK:BK
+32|230T|*|R2:GL,R6:GL,IG:BK
+33|345T|*|B2 HEAVY:ST,BB9:GL,RIC-1200:GL
+34|520T|*|STRIKE-ORB:ST,AMP WALKER:ST,MO-TRAK:GL
+35|778T|LOADLIFTER, LEP|B2-RP:ST,LOADLIFTER:ST,LEP:ST
+36|1.2Qa|*|NAV-EX:KY,BAL-CORE:KY,VECT-ARM:KY
+37|2.5Qa|*|SEN-TRI:KY,OPTI-POD:KY,GUNRUNNER:KY
+38|4.5Qa|*|B1 HEAVY:KY,GROUNDMECH:KY,R7:KY
+39|8Qa|*|PROTO-ROLLER:KY,B2-RP:KY,SNOW MOUSE:KY
+40|15Qa|*|DRFT-R:KY,CYCLENS:KY,KX:KY
+41|25Qa|*|LUG-G:GL,PZ:ST,LNG-SHOT:KY/G
+42|42Qa|*|ORB-XL:ST,ORB-WALKER:KY/G,UTIL-TEC:KY/G
+43|70Qa|*|TOR-Q:ST,RIC:KY/G,PLNK:KY/B
+44|115Qa|*|SCRP-R:KY/G,LO:KY/B,ECG:KY/B
+45|190Qa|*|AXI-POD:ST,BB:KY/B,J09-4MN:KY/P
+46|310Qa|*|MO-TRO:KY/G,R6:KY/B,AMP WALKER:KY/P
+47|500Qa|*|X-ONK:KY/B,EGL:KY/P,MPH:KY/P
+48|800Qa|*|BI-BIT:KY/B,R2:KY/P,KT:KY/Y
+49|1.30Qt|*|SRV-O:KY/P,TDA:KY/P,HAUL-R:KY/Y
+50|2.10Qt|*|SKM-MR:KY/P,STRIKE-ORB:KY/Y,LOADLIFTER:KY/Y`,rec:`41|LUG-G|LOADLIFTER + R5 + ID10|58
+42|ORB-XL|B2-RP + GUNRUNNER + CB|84
+43|TOR-Q|B2-RP + KT + KT|65
+44|SCRP-R|GROUNDMECH + R6 + GONK|260
+45|AXI-POD|RIC + R7 + BDX EXPLORER|135
+46|MO-TRO|ECG + A-LT + A-LT|88
+47|X-ONK|KX + KX + GONK|66
+48|BI-BIT|EGL + R9 + R9|220
+49|SRV-O|RIC-1200 + B1 HEAVY + B1 HEAVY|96
+50|SKM-MR|SNOW MOUSE + A-LT + A-LT|152`},{id:"p5",name:"Path 5",raw:`1|10K|ID10, GONK|ID10:DF,MOUSE:DF,GONK:DF
+2|150K||2BB:DF,IMPERIAL PROBE:GD,ROLL-R:DF
+3|975K|VECT-ARM|R4:DF,VECT-ARM:DF,BDX EXPLORER:GD
+4|2.95M|R9, B1 SECURITY|R9:GD,B1 BATTLE:GD,B1 SECURITY:GD
+5|5.35M|R4, R3|BAL-CORE:GD,R4:GD,R3:GD
+6|9.85M|2BB, BDX EXPLORER|GUNRUNNER:DF,2BB:DM,BDX EXPLORER:DM
+7|14.5M|R5|ROLL-R:DM,R5:DM,R2:GD
+8|36M|R8, B1 BATTLE|B2 SUPER:GD,R8:DM,B1 BATTLE:DM
+9|89M|NAV-EX|NAV-EX:RB,STRIKE-ORB:GD,AMP WALKER:GD
+10|220M|IMPERIAL PROBE|IMPERIAL PROBE:BK,GROUNDMECH:DF,TRAK-R:DF
+11|550M||B2 HEAVY:DF,B2 SUPER:DF,UTIL-TEC:DF
+12|1.36B|BAL-CORE|BAL-CORE:RB,GROUNDMECH:GD,TRAK-R:GD
+13|3.4B||B2 SUPER:GD,B2 HEAVY:GD,R2:DM
+14|8.45B|GROUNDMECH|GROUNDMECH:DM,TRAK-R:DM,UTIL-TEC:RB
+15|21B|B2 HEAVY, B2 SUPER|B2 HEAVY:DM,B2 SUPER:DM,B2-RP:DF
+16|52B|PROTO-ROLLER|BB9:DF,R7:GD,PROTO-ROLLER:GD
+17|130B||OPTI-STRK:DF,CYCLO-GRAV:GD,MECHA-DROID:GD
+18|325B||BB9:GD,B2-RP:GD,R7:DM
+19|810B||OPTI-STRK:DM,CYCLO-GRAV:DM,MECHA-DROID:RB
+20|2T||B2-RP:RB,BB9:RB,R7:RB
+21|3T|STRIKE-ORB|LO:BK,STRIKE-ORB:BK,HAUL-R:BK
+22|4.5T|SEN-TRI, GUNRUNNER|SEN-TRI:BK,R6:BK,GUNRUNNER:BK
+23|6T|B2-RP|BB9:BK,CYCLO-GRAV:BK,B2-RP:BK
+24|9T|MONO-WLKR|MONO-WLKR:BK,OPTI-STRK:BK,MO-TRAK:DF
 25|13.5T||MECHA-DROID:BK,RIC:DF,TRI-TEK:GD
 26|21T||CYCLENS:GD,LEP:DM,SNOW MOUSE:RB
 27|32T||RIC-1200:DM,IG:RB,LOADLIFTER:BK
-28|45T||BB9:GL,RIC:RB,MO-TRAK:BK
-29|68T||MECHA-DROID:GL,OPTI-STRK:GL,IG:BK
-30|100T||R7:GL,LEP:BK,CYCLENS:GL
-31|150T||AMP WALKER:ST,OPTI-STRK:BK,SNOW MOUSE:BK
-32|230T||LO:GL,TRAK-R:GL,DRFT-R:BK
-33|345T||UTIL-TEC:ST,R7:GL,TRI-TEK:GL
-34|520T||LNG-SHOT:ST,HAUL-R:ST,IG:GL
-35|778T||MECHA-DROID:ST,RIC-1200:ST,MO-TRAK:ST
-36|1.2Qa||MOUSE:KY,ROLL-R:KY,HOV-R:KY
-37|2.5Qa||R6:KY,R2:KY,BB:KY
-38|4.5Qa||LO:KY,TRAK-R:KY,MECHA-DROID:KY
-39|8Qa||OPTI-STRK:KY,CYCLO-GRAV:KY,RIC:KY
-40|15Qa||RIC-1200:KY,LEP:KY,LOADLIFTER:KY`},{id:"p6",name:"Path 6",raw:`1|10K|MOUSE, ID10|GONK:DF,MOUSE:DF,ID10:DF
+28|45T|BB9|RIC:RB,MO-TRAK:BK,BB9:GL
+29|68T||IG:BK,MECHA-DROID:GL,OPTI-STRK:GL
+30|100T|CYCLENS|R7:GL,LEP:BK,CYCLENS:GL
+31|150T|AMP WALKER, SNOW MOUSE|AMP WALKER:ST,OPTI-STRK:BK,SNOW MOUSE:BK
+32|230T|DRFT-R|LO:GL,TRAK-R:GL,DRFT-R:BK
+33|345T|*|UTIL-TEC:ST,R7:GL,TRI-TEK:GL
+34|520T|*|HAUL-R:ST,LNG-SHOT:ST,IG:GL
+35|778T|MO-TRAK|MECHA-DROID:ST,RIC-1200:ST,MO-TRAK:ST
+36|1.2Qa|*|MOUSE:KY,ROLL-R:KY,HOV-R:KY
+37|2.5Qa|*|BB:KY,R2:KY,R6:KY
+38|4.5Qa|*|LO:KY,TRAK-R:KY,MECHA-DROID:KY
+39|8Qa|*|CYCLO-GRAV:KY,OPTI-STRK:KY,RIC:KY
+40|15Qa|*|LOADLIFTER:KY,LEP:KY,RIC-1200:KY
+41|25Qa|RO-TOR, ECG|RO-TOR:GL,OPTI-POD:ST,ECG:KY/G
+42|42Qa|*|N-UL:ST,KT:KY/G,MPH:KY/G
+43|70Qa|*|LOW-MO:ST,ORB-WALKER:KY/G,KX:KY/B
+44|115Qa|*|LUG-G:KY/G,B1 HEAVY:KY/B,PZ:KY/B
+45|190Qa|*|SCRP-R:ST,SEN-TRI:KY/B,GUNRUNNER:KY/P
+46|310Qa|*|QIK-BIT:KY/G,LOM:KY/B,OPTI-POD:KY/P
+47|500Qa|*|ARM-CORE:KY/B,J09-4MN:KY/P,DRFT-R:KY/P
+48|800Qa|*|AXI-POD:KY/B,MONO-WLKR:KY/P,AMP WALKER:KY/Y
+49|1.30Qt|*|ORB-XL:KY/P,LNG-SHOT:KY/P,PLNK:KY/Y
+50|2.10Qt|*|TOR-Q:KY/P,EGL:KY/Y,SNOW MOUSE:KY/Y`,rec:`41|RO-TOR|BB9 + B1 BATTLE + PIT|73
+42|N-UL|BB + GUNRUNNER + B1 HEAVY|63
+43|LOW-MO|LOADLIFTER + A-LT + A-LT|70
+44|LUG-G|LOADLIFTER + R5 + ID10|58
+45|SCRP-R|GROUNDMECH + R6 + GONK|260
+46|QIK-BIT|BB9 + GROUNDMECH + GROUNDMECH|84
+47|ARM-CORE|B2 HEAVY + ARG + ARG|115
+48|AXI-POD|RIC + R7 + BDX EXPLORER|135
+49|ORB-XL|B2-RP + GUNRUNNER + CB|84
+50|TOR-Q|B2-RP + KT + KT|65`},{id:"p6",name:"Path 6",raw:`1|10K|MOUSE, ID10|GONK:DF,MOUSE:DF,ID10:DF
 2|150K|PIT|PIT:DF,EG-58:DF,2BB:DF
 3|975K|R3|R3:DF,R4:DF,ROLL-R:DF
 4|2.95M||EG-58:GD,R9:GD,B1 SECURITY:GD
@@ -521,19 +642,39 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K||PIT:DF,DRK-1 PROBE:DF,CB:DF
 33|345T||KT:ST,CYCLO-GRAV:GL,TRI-TEK:GL
 34|520T|HAUL-R, IG|MPH:ST,HAUL-R:ST,IG:GL
 35|778T||J09-4MN:ST,PLNK:ST,ECG:ST
-36|1.19Qa|*|GONK:KY,EG-58:KY,ROLL-R:KY
+36|1.2Qa|*|GONK:KY,EG-58:KY,ROLL-R:KY
 37|2.5Qa|*|EGL:KY,R2:KY,B2 SUPER:KY
 38|4.5Qa|*|KT:KY,MPH:KY,SNOW MOUSE:KY
 39|8Qa|*|J09-4MN:KY,CYCLO-GRAV:KY,TRI-TEK:KY
-40|15Qa|*|PLNK:KY,ECG:KY,DRFT-R:KY`}];
-let D,R,SELL,NAMES;
+40|15Qa|*|PLNK:KY,ECG:KY,DRFT-R:KY
+41|25Qa|*|MO-TRO:GL,BB:ST,B1 HEAVY:KY/G
+42|42Qa|*|AX-L:ST,HAUL-R:KY/G,TDA:KY/G
+43|70Qa|*|RIV-3T:ST,SEN-TRI:KY/G,OPTI-POD:KY/B
+44|115Qa|*|OPT-AR:KY/G,UTIL-TEC:KY/B,RIC-1200:KY/B
+45|190Qa|*|SKM-MR:ST,R6:KY/B,KX:KY/P
+46|310Qa|*|TOR-Q:KY/G,RIC:KY/B,ORB-WALKER:KY/P
+47|500Qa|*|HV-EE:KY/B,LNG-SHOT:KY/P,LOADLIFTER:KY/P
+48|800Qa|*|ARM-CORE:KY/B,LEP:KY/P,LO:KY/Y
+49|1.30Qt|*|QIK-BIT:KY/P,GUNRUNNER:KY/P,B2 HEAVY:KY/Y
+50|2.10Qt|*|FUS-3:KY/P,LOM:KY/Y,OPTI-STRK:KY/Y`,rec:`41|MO-TRO|ECG + A-LT + A-LT|88
+42|AX-L|IG + IG + MPH|106
+43|RIV-3T|KX + RIC + IG|75
+44|OPT-AR|B2 SUPER + R2 + R2|157
+45|SKM-MR|SNOW MOUSE + A-LT + A-LT|152
+46|TOR-Q|B2-RP + KT + KT|65
+47|HV-EE|J09-4MN + BB9 + BB9|73
+48|ARM-CORE|B2 HEAVY + ARG + ARG|115
+49|QIK-BIT|BB9 + GROUNDMECH + GROUNDMECH|84
+50|FUS-3|R7 + B-U4D + B-U4D|60`}];
+let D,R,SELL,NAMES,REC,FUS;
 function load(){
  const p=PATHS.find(x=>x.id===S.path)||PATHS[0];S.path=p.id;
- D=p.raw.split("\n").map(l=>{const[n,c,s,d]=l.split("|");return{n:+n,c,all:s==="*",s:s==="*"?[]:s?s.split(", "):[],d:d.split(",").map(x=>{const[a,b]=x.split(":");return{name:a,t:CD[b]}})}});
+ D=p.raw.split("\n").map(l=>{const[n,c,s,d]=l.split("|");return{n:+n,c,all:s==="*",s:s==="*"?[]:s?s.split(", "):[],d:d.split(",").map(x=>{const[a,b]=x.split(":"),[tt,k]=b.split("/");return{name:a,t:CD[tt],k:k||""}})}});
  R={};SELL={};
- D.forEach(r=>{r.d.forEach(d=>{(R[d.name]=R[d.name]||[]).push({rb:r.n,t:d.t});if(r.all)(SELL[d.name]=SELL[d.name]||[]).push(r.n)});r.s.forEach(n=>(SELL[n]=SELL[n]||[]).push(r.n))});
+ D.forEach(r=>{r.d.forEach(d=>{(R[d.name]=R[d.name]||[]).push({rb:r.n,t:d.t,k:d.k});if(r.all)(SELL[d.name]=SELL[d.name]||[]).push(r.n)});r.s.forEach(n=>(SELL[n]=SELL[n]||[]).push(r.n))});
  NAMES=Object.keys(R).sort((a,b)=>a.localeCompare(b));
- S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};
+ REC=(p.rec||"").split("\n").filter(Boolean).map(l=>{const[n,name,ing,pct]=l.split("|"),m={};ing.split(" + ").forEach(x=>m[x]=(m[x]||0)+1);return{n:+n,name,ing:Object.entries(m).map(([a,c])=>({n:a,c})),pct:+pct}});FUS={};REC.forEach(r=>FUS[r.name]=r);
+ S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};S.p[p.id].col=S.p[p.id].col||{};S.p[p.id].fused=S.p[p.id].fused||{};
 }
 const KEY="droidTrackerV3";let S={path:"sr",p:{},tab:"up",more:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -541,21 +682,33 @@ const RN={"SENATE HOVER":"SENATE HOVERCAM"};
 try{for(const id in S.p){const p=S.p[id];for(const k of ["own","sold"])if(p&&p[k])for(const o in RN)if(o in p[k]){p[k][RN[o]]=p[k][o];delete p[k][o]}}if(S.rar)for(const o in RN)if(o in S.rar){S.rar[RN[o]]=S.rar[o];delete S.rar[o]}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=()=>S.p[S.path],own=n=>P().own[n]??-1;
+const CN={G:"Green",B:"Blue",P:"Purple",Y:"Yellow"},KCL=["G","B","P","Y"],colOf=n=>(P().col||{})[n]||"";
+const met=(n,r)=>own(n)>=r.t&&(!r.k||colOf(n)===r.k);
+const tl=r=>TN[r.t]+(r.k?" "+CN[r.k]:"");
+const kd=k=>k?`<i class="kd k${k}"></i>`:"";
+const hasK=n=>R[n].some(r=>r.k&&r.rb>P().cur);
+const kpick=n=>hasK(n)?`<div class="kcp"><span>Kyber colour</span>${KCL.map(k=>`<button class="kb k${k}${colOf(n)===k?" on":""}" data-kn="${n}" data-kc="${k}" title="${CN[k]}" aria-label="${CN[k]} kyber" aria-pressed="${colOf(n)===k}"></button>`).join("")}</div>`:"";
 const tiers=n=>`<div class="tiers">${AB.map((a,i)=>`<button class="t${i}${i<=own(n)?" l":""}" data-n="${n}" data-t="${i}"><span class="ab">${a}</span><span class="fu">${TN[i]}</span></button>`).join("")}</div>`;
 function card(n,ctx){
- const cur=P().cur,o=own(n),rs=R[n].filter(r=>r.rb>cur),unmet=rs.find(r=>o<r.t),all=rs.map(r=>"R"+r.rb+" "+AB[r.t]).join(" &rarr; "),up=unmet&&rs.find(r=>r.t>unmet.t),mx=rs.length?Math.max(...rs.map(r=>r.t)):0,last=S.cmode==="last";
+ const cur=P().cur,o=own(n),rs=R[n].filter(r=>r.rb>cur),unmet=rs.find(r=>!met(n,r)),all=rs.map(r=>"R"+r.rb+" "+AB[r.t]).join(" &rarr; "),up=unmet&&rs.find(r=>r.t>unmet.t),mx=rs.length?Math.max(...rs.map(r=>r.t)):0,last=S.cmode==="last";
  const sold=P().sold[n]&&!rs.length;if(sold)return"";
- const cq=ctx&&R[n].find(r=>r.rb===ctx),hl=cq?cq.rb:unmet?unmet.rb:0,done=cq?o>=cq.t:rs.length&&!unmet,g=cq?(o>=cq.t?`<div class="goal ok"><span>&#10003; ${TN[cq.t]}</span></div>`:`<div class="goal"><span>${ctx===cur+1?"&#9889;":"&#128274;"} ${TN[cq.t]} for R${ctx}</span>${gc(n,o,last?mx:cq.t)}</div>`):!rs.length?`<div class="goal sl"><span class="badge">SELL</span><span>No longer needed</span><button class="soldbtn" data-sold="${n}">Sold</button></div>`:!unmet?`<div class="goal ok"><span>&#10003; ${TN[rs[rs.length-1].t]} for R${rs.filter(r=>r.t===rs[rs.length-1].t).map(r=>r.rb).join(", R")}</span></div>`:`<div class="goal"><span>${unmet.rb===cur+1?"&#9889;":"&#128274;"} ${TN[unmet.t]} for R${unmet.rb}</span>${gc(n,o,last?mx:unmet.t)}</div>`;
- return `<div class="c${!rs.length?" fin":""}${sold?" soldc":""}${done?" okc":""}"><div class="nm"><span class="nt">${n}</span>${rbadge(n)}</div>${g}${rs.length?route(n,cur,"Needed:",hl):""}<div class="sp"></div>${tiers(n)}</div>`;
+ const cq=ctx&&R[n].find(r=>r.rb===ctx),hl=cq?cq.rb:unmet?unmet.rb:0,done=cq?met(n,cq):rs.length&&!unmet,g=cq?(met(n,cq)?`<div class="goal ok"><span>&#10003; ${tl(cq)}</span></div>`:`<div class="goal"><span>${ctx===cur+1?"&#9889;":"&#128274;"} ${tl(cq)} for R${ctx}</span>${gc(n,o,last?mx:cq.t)}</div>`):!rs.length?`<div class="goal sl"><span class="badge">SELL</span><span>No longer needed</span><button class="soldbtn" data-sold="${n}">Sold</button></div>`:!unmet?`<div class="goal ok"><span>&#10003; ${tl(rs[rs.length-1])} for R${rs.filter(r=>r.t===rs[rs.length-1].t&&r.k===rs[rs.length-1].k).map(r=>r.rb).join(", R")}</span></div>`:`<div class="goal"><span>${unmet.rb===cur+1?"&#9889;":"&#128274;"} ${tl(unmet)} for R${unmet.rb}</span>${gc(n,o,last?mx:unmet.t)}</div>`;
+ return `<div class="c${!rs.length?" fin":""}${sold?" soldc":""}${done?" okc":""}"><div class="nm"><span class="nt">${n}</span>${rbadge(n)}</div>${fz(n)}${g}${rs.length?route(n,cur,"Needed:",hl):""}<div class="sp"></div>${tiers(n)}${kpick(n)}</div>`;
 }
-const KN={C:"GONK,MOUSE,IMPERIAL PROBE,R8,CB,DRK-1 PROBE,PIT,ID10,R3,R5,B1 BATTLE",R:"2BB,A-LT,ARG,B1 SECURITY,BAL-CORE,BDX EXPLORER,B-U4D,HOV-R,EG-58,R4,R9,NAV-EX,ROLL-R,VECT-ARM,SENATE HOVERCAM",E:"AMP WALKER,B1 HEAVY,BB,GROUNDMECH,HAUL-R,LO,SEN-TRI,OPTI-POD,ORB-WALKER,R6,R2,STRIKE-ORB,GUNRUNNER,B2 HEAVY,B2 SUPER,TRAK-R,UTIL-TEC,LNG-SHOT,EGL,KT,MPH",L:"B2-RP,BB9,CYCLO-GRAV,OPTI-STRK,MECHA-DROID,MONO-WLKR,PROTO-ROLLER,R7,J09-4MN,PLNK",M:"CYCLENS,DRFT-R,IG,KX,LOADLIFTER,RIC-1200,TRI-TEK,MO-TRAK,RIC,SNOW MOUSE,LEP,ECG"},RAR={},RK={C:"Common",R:"Rare",E:"Epic",L:"Legendary",M:"Mythic"},RC={C:"#9aa4b2",R:"#4aa3ff",E:"#b57bff",L:"#ff9f3d",M:"#ff5fa0"};
+const KN={C:"GONK,MOUSE,IMPERIAL PROBE,R8,CB,DRK-1 PROBE,PIT,ID10,R3,R5,B1 BATTLE",R:"2BB,A-LT,ARG,B1 SECURITY,BAL-CORE,BDX EXPLORER,B-U4D,HOV-R,EG-58,R4,R9,NAV-EX,ROLL-R,VECT-ARM,SENATE HOVERCAM",E:"AMP WALKER,B1 HEAVY,BB,GROUNDMECH,HAUL-R,LO,SEN-TRI,OPTI-POD,ORB-WALKER,R6,R2,STRIKE-ORB,GUNRUNNER,B2 HEAVY,B2 SUPER,TRAK-R,UTIL-TEC,LNG-SHOT,EGL,KT,MPH,ARM-CORE,BI-BIT,STRD-3,OPT-AR,N-UL,SCRP-R,LOM",L:"B2-RP,BB9,CYCLO-GRAV,OPTI-STRK,MECHA-DROID,MONO-WLKR,PROTO-ROLLER,R7,J09-4MN,PLNK,HV-EE,FUS-3,RO-TOR,PZ,ORB-XL,QIK-BIT,TOR-Q",M:"CYCLENS,DRFT-R,IG,KX,LOADLIFTER,RIC-1200,TRI-TEK,MO-TRAK,RIC,SNOW MOUSE,LEP,ECG,TDA,SKM-MR,SRV-O,AXI-POD,RIV-3T,MO-TRO,LOW-MO,X-ONK,KL-NK,AX-L,LUG-G"},RAR={},RK={C:"Common",R:"Rare",E:"Epic",L:"Legendary",M:"Mythic"},RC={C:"#9aa4b2",R:"#4aa3ff",E:"#b57bff",L:"#ff9f3d",M:"#ff5fa0"};
 for(const k in KN)KN[k].split(",").forEach(n=>RAR[n]=k);
 const CC={C:[10,25,40,80,120,180,240],R:[30,60,100,250,400,750,1000],E:[120,180,240,2000,5000,8000,12000],L:[400,1200,2500,6000,16000,24000,30000],M:[4000,8000,14000,30000,60000,90000,110000]};
 const rar=n=>S.rar[n]||RAR[n]||"R",known=n=>!!(S.rar[n]||RAR[n]);
 const chips=(n,o,t)=>{let c=0;for(let i=Math.max(o,0)+1;i<=t;i++)c+=CC[rar(n)][i-1];return c};
 const rbadge=n=>`<span class="rar" style="color:${RC[rar(n)]};border-color:${RC[rar(n)]}">${RK[rar(n)]}</span>`;
-const route=(n,from,lab,hl)=>{const o=own(n),l=R[n].filter(r=>r.rb>from),g=[];l.forEach(r=>{const p=g[g.length-1];if(p&&p.t===r.t)p.rbs.push(r.rb);else g.push({t:r.t,rbs:[r.rb]})});return l.length?`<div class="route"><span>${lab}</span>${g.map(r=>`<span class="rc t${r.t} l${o>=r.t?" got":""}${r.rbs.includes(hl)?" hl":""}" title="${TN[r.t]}">R${r.rbs.join(" &middot; R")}</span>`).join("")}</div>`:""};
+const route=(n,from,lab,hl)=>{const l=R[n].filter(r=>r.rb>from),g=[];l.forEach(r=>{const p=g[g.length-1];if(p&&p.t===r.t&&p.k===r.k)p.rbs.push(r.rb);else g.push({t:r.t,k:r.k,rbs:[r.rb]})});return l.length?`<div class="route"><span>${lab}</span>${g.map(r=>`<span class="rc t${r.t} l${met(n,r)?" got":""}${r.rbs.includes(hl)?" hl":""}" title="${tl(r)}">${kd(r.k)}R${r.rbs.join(" &middot; R")}</span>`).join("")}</div>`:""};
 const gc=(n,o,t)=>{const c=!S.chipsOff&&t>0&&t>o?chips(n,o,t):0;if(!c)return"";const bd=[];for(let i=Math.max(o,0)+1;i<=t;i++)bd.push(TN[i]+" "+CC[rar(n)][i-1].toLocaleString());return`<span class="gc" title="${bd.join(" + ")}">+ ${c.toLocaleString()} for ${TN[t]}</span>`};
+const ingp=r=>r.ing.map(i=>`<span class="ing"><i style="background:${RC[rar(i.n)]}"></i>${i.n}${i.c>1?`<b>&times;${i.c}</b>`:""}</span>`).join("");
+const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}</div>`:""};
+function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span></div><div class="fi">${ingp(r)}</div>${route(r.name,cur,"Needed:")}<button class="fzb${f?" on":""}" data-fz="${r.name}">${f?"&#10003; Fused":"Mark as fused"}</button></div>`}
+function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.filter(r=>!fu[r.name]),done=td.filter(r=>fu[r.name]),tot={};open.forEach(r=>r.ing.forEach(i=>tot[i.n]=(tot[i.n]||0)+i.c));const tt=Object.entries(tot).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ if(!td.length)return `<div class="empty">No fusion droids left on this path</div>`;
+ return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")}
 let armT,PM=null;function arm(k){S.arm=k;clearTimeout(armT);armT=setTimeout(()=>{if(S.arm===k){S.arm=null;render()}},10000);render()}
 function dd(id,items,sel,label,right){return `<div class="dd${right?" r":""}${S.open===id?" open":""}"><button class="ddb" data-dd="${id}"><span>${label}</span><span>&#9662;</span></button><div class="ddl">${items.map(i=>`<button class="ddi${i.v==sel?" sel":""}" data-pick="${id}" data-v="${i.v}">${i.l}</button>`).join("")}</div></div>`}
 function render(){
@@ -563,10 +716,10 @@ function render(){
  document.getElementById("cc").checked=!S.chipsOff;document.getElementById("cm").style.display=S.chipsOff?"none":"";
  document.getElementById("cm").dataset.sel=S.cmode||"next";document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.cm===(S.cmode||"next")));
  {const on=S.look!==false,ah=Math.min(S.ahead||3,5),seen={},list=[],AHL=[1,2,3,4,5].map(n=>({v:n,l:"Next "+n+(n===1?" rebirth":" rebirths")})),AL="Next "+ah+(ah===1?" rebirth":" rebirths"),md=S.lmode||"miss";
-  D.filter(r=>r.n>cur&&r.n<=cur+ah).forEach(r=>r.d.forEach(d=>{const o=own(d.name),m=o<0,w=o>=0&&o<d.t;if(!seen[d.name]&&((md==="miss"&&m)||(md==="wrong"&&w)||(md==="both"&&(m||w)))){seen[d.name]=1;list.push({n:d.name,rb:r.n,t:d.t,o})}}));
+  D.filter(r=>r.n>cur&&r.n<=cur+ah).forEach(r=>r.d.forEach(d=>{const o=own(d.name),m=o<0,w=o>=0&&!met(d.name,d);if(!seen[d.name]&&((md==="miss"&&m)||(md==="wrong"&&w)||(md==="both"&&(m||w)))){seen[d.name]=1;list.push({n:d.name,rb:r.n,t:d.t,k:d.k,o})}}));
   
   const MS={miss:"Missing",wrong:"Rarity",both:"Both"},NM={miss:"Nothing missing",wrong:"No droids need a rarity upgrade",both:"You're all set"};
-  document.getElementById("lookBox").innerHTML=`<div class="look${on?"":" off"}"><div class="lt"><b>&#10145;&#65039; Coming up</b><div class="lr">${on?`<div class="seg2 slide3" data-sel="${PM||md}">${Object.keys(MS).map(k=>`<button class="${k===md?"on":""}" data-lm="${k}">${MS[k]}</button>`).join("")}</div>${dd("ahead",AHL,ah,AL,true)}`:""}<button class="tg${on?" on":""}" data-lk="1" role="switch" aria-checked="${on}" title="Turn Coming up ${on?"off":"on"}"><i></i></button></div></div>${on?(list.length?`<div class="pills">${list.map(x=>`<span class="pill">${x.n}<span class="lk">R${x.rb} &middot; ${TN[x.t]}</span>${x.o>=0?`<span class="lk2">have ${TN[x.o]}</span>`:""}</span>`).join("")}</div>`:`<div class="okm">&#10003; ${NM[md]} in the next ${ah} rebirth${ah===1?"":"s"}</div>`):""}</div>`;
+  document.getElementById("lookBox").innerHTML=`<div class="look${on?"":" off"}"><div class="lt"><b>&#10145;&#65039; Coming up</b><div class="lr">${on?`<div class="seg2 slide3" data-sel="${PM||md}">${Object.keys(MS).map(k=>`<button class="${k===md?"on":""}" data-lm="${k}">${MS[k]}</button>`).join("")}</div>${dd("ahead",AHL,ah,AL,true)}`:""}<button class="tg${on?" on":""}" data-lk="1" role="switch" aria-checked="${on}" title="Turn Coming up ${on?"off":"on"}"><i></i></button></div></div>${on?(list.length?`<div class="pills">${list.map(x=>`<span class="pill">${x.n}<span class="lk">R${x.rb} &middot; ${tl(x)}</span>${x.o>=0?`<span class="lk2">have ${TN[x.o]}${x.o===7&&colOf(x.n)?" "+CN[colOf(x.n)]:""}</span>`:""}</span>`).join("")}</div>`:`<div class="okm">&#10003; ${NM[md]} in the next ${ah} rebirth${ah===1?"":"s"}</div>`):""}</div>`;
   {const sw=document.querySelector("#lookBox .slide3");if(sw){requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.dataset.sel=md}))}}PM=md;}
  if(!["orange","purple","blue","glass"].includes(S.theme))S.theme="purple";document.documentElement.dataset.theme=S.theme;document.body.style.zoom=S.scale||1;
  document.getElementById("sw").innerHTML=[["orange","#ff8a3d"],["purple","#b78bff"],["blue","#4da3ff"],["glass","linear-gradient(135deg,#fff,#9cc4ff 60%,#ffc2df)"]].map(([k,c])=>`<button class="sw${(S.theme||"purple")===k?" on":""}" data-theme="${k}" style="background:${c}" title="${k[0].toUpperCase()+k.slice(1)}"></button>`).join("");
@@ -578,14 +731,14 @@ function render(){
  document.getElementById("pathDd").innerHTML=dd("path",PATHS.map(p=>({v:p.id,l:p.name})),S.path,PATHS.find(p=>p.id===S.path).name);
  document.getElementById("reset").textContent="\u21BB Reset path";
  const step=`<div class="row"><div class="stp"><button data-s="-1" ${cur?"":"disabled"} title="Go back one rebirth">&minus;</button><div style="text-align:center;position:relative"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(263.9*cur/max).toFixed(1)} 264" transform="rotate(-90 50 50)"/></svg><div class="rn"><b>${cur}</b></div></div><div class="lbl" style="white-space:nowrap;margin:6px -40px 0;text-align:center">Current rebirth</div></div><button data-s="1" ${nx?"":"disabled"} title="Skip ahead one rebirth">+</button></div><div id="jumpCol" style="display:flex;flex-direction:column;align-items:flex-end;gap:12px"><div class="row" style="gap:8px"><span class="lbl">Jump to</span>${dd("jump",Array.from({length:max+1},(_,i)=>({v:i,l:String(i)})),cur,String(cur),true)}</div></div></div>`;
- const nid=(PATHS.findIndex(p=>p.id===S.path)+1)%PATHS.length,sup=cur>=40?`<button class="sup sup40" data-sup="1">\u2605 Super Rebirth</button>`:cur>=12?`<button class="sup${S.arm==="sup"?" arm":""}" data-sup="1">${S.arm==="sup"?"Tap again to confirm":"\u2605 Super Rebirth"}</button>`:"";
+ const nid=(PATHS.findIndex(p=>p.id===S.path)+1)%PATHS.length,sup=cur>=max?`<button class="sup sup40" data-sup="1">\u2605 Super Rebirth</button>`:cur>=12?`<button class="sup${S.arm==="sup"?" arm":""}" data-sup="1">${S.arm==="sup"?"Tap again to confirm":"\u2605 Super Rebirth"}</button>`:"";
  let body;
  if(!nx)body=`<div class="nextc" id="nextRow"><div class="big">All rebirths complete!</div></div>${sup}`;
  else{
-  const miss=nx.d.filter(d=>own(d.name)<d.t).length,rdy=!miss;
+  const miss=nx.d.filter(d=>!met(d.name,d)).length,rdy=!miss;
   const fut=d=>R[d.name].filter(r=>r.rb>nx.n),safe=nx.d.filter(d=>!fut(d).length).map(d=>d.name),sell=[safe.length?"<span style='color:#ff8a8a'>Safe to sell after rebirthing: "+safe.join(", ")+"</span>":""].filter(Boolean).join("<br>")||"Keep all of these for now.";
   body=`<div class="nextc" id="nextRow"><div class="lbl">Next up</div><div class="big">Rebirth ${nx.n}</div><span class="chip">${nx.c} Credits</span></div>`+
-  nx.d.map(d=>{const ok=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div><small>${ok?"":"Needs "+TN[d.t]+(d.t>0?" &middot; "+chips(d.name,own(d.name),d.t).toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}</div>${tiers(d.name)}</div>`}).join("")+
+  nx.d.map(d=>{const ok=met(d.name,d),oo=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div>${fz(d.name)}<small>${ok?"":oo?"Pick the "+CN[d.k]+" Kyber colour":"Needs "+tl(d)+(d.t>0?" &middot; "+chips(d.name,own(d.name),d.t).toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}</div><div class="hrt">${tiers(d.name)}${kpick(d.name)}</div></div>`}).join("")+
   `<div class="note">${sell}</div><button class="go${rdy?" rdy":""}" data-go="1" ${rdy?"":"disabled"}>${rdy?"Rebirth now \u2192":"Need "+miss+" more droid"+(miss>1?"s":"")}</button>`;
  }
  document.getElementById("hero").innerHTML=step+body;{const nr=document.getElementById("nextRow");if(nr)document.getElementById("hero").firstElementChild.insertBefore(nr,document.getElementById("jumpCol"))}if(sup&&nx)document.getElementById("jumpCol").insertAdjacentHTML("beforeend",sup);
@@ -593,11 +746,12 @@ function render(){
  const q=document.getElementById("q").value.trim().toLowerCase(),out=document.getElementById("out");
  document.getElementById("qx").classList.toggle("show",!!document.getElementById("q").value);
  if(q||S.tab==="all"){
-  const wr=/[*?]/.test(q)?new RegExp("^"+q.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*").replace(/\?/g,".")+"$","i"):null,rk=q.length>=3&&!wr?Object.keys(RK).find(k=>RK[k].toLowerCase().startsWith(q)):undefined,rq=rk!==undefined,ti=q.length>=3&&!wr?TN.findIndex((t,i)=>t.toLowerCase().startsWith(q)||AB[i].toLowerCase()===q):-1,tq=ti>=0&&!rq,nx0=n=>Math.min(...R[n].filter(r=>r.rb>cur).map(r=>r.rb)),nxt=n=>Math.min(...R[n].filter(r=>r.rb>cur&&r.t===ti).map(r=>r.rb)),l=NAMES.filter(n=>R[n].some(r=>r.rb>cur)&&((wr?wr.test(n):n.toLowerCase().includes(q))||(rq&&rar(n)===rk)||(tq&&R[n].some(r=>r.rb>cur&&r.t===ti)))).sort((a,b)=>rq?nx0(a)-nx0(b):tq?nxt(a)-nxt(b):0);
-  out.innerHTML=l.length?(rq||tq?`<h2>${rq?RK[rk]+" droids you still need":"Droids you still need in "+TN[ti]} (${l.length})</h2>`:wr?`<h2>Matching droids you still need (${l.length})</h2>`:"")+`<div class="grid">${l.map(n=>card(n)).join("")}</div>`:`<div class="empty">No droids found</div>`;
+  const wr=/[*?]/.test(q)?new RegExp("^"+q.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*").replace(/\?/g,".")+"$","i"):null,rk=q.length>=3&&!wr?Object.keys(RK).find(k=>RK[k].toLowerCase().startsWith(q)):undefined,rq=rk!==undefined,ti=q.length>=3&&!wr?TN.findIndex((t,i)=>t.toLowerCase().startsWith(q)||AB[i].toLowerCase()===q):-1,tq=ti>=0&&!rq,kk=q.length>=3&&!wr?KCL.find(k=>CN[k].toLowerCase().startsWith(q)):undefined,kq=kk!==undefined&&!rq&&!tq,nxk=n=>Math.min(...R[n].filter(r=>r.rb>cur&&r.k===kk).map(r=>r.rb)),nx0=n=>Math.min(...R[n].filter(r=>r.rb>cur).map(r=>r.rb)),nxt=n=>Math.min(...R[n].filter(r=>r.rb>cur&&r.t===ti).map(r=>r.rb)),l=NAMES.filter(n=>R[n].some(r=>r.rb>cur)&&((wr?wr.test(n):n.toLowerCase().includes(q))||(rq&&rar(n)===rk)||(tq&&R[n].some(r=>r.rb>cur&&r.t===ti))||(kq&&R[n].some(r=>r.rb>cur&&r.k===kk)))).sort((a,b)=>rq?nx0(a)-nx0(b):tq?nxt(a)-nxt(b):kq?nxk(a)-nxk(b):0),fl=(rq||tq||kq)?[]:REC.filter(r=>r.n>cur&&(wr?(wr.test(r.name)||r.ing.some(i=>wr.test(i.n))):(r.name.toLowerCase().includes(q)||r.ing.some(i=>i.n.toLowerCase().includes(q)))));
+  out.innerHTML=(l.length?(rq||tq||kq?`<h2>${rq?RK[rk]+" droids you still need":tq?"Droids you still need in "+TN[ti]:CN[kk]+" Kyber droids you still need"} (${l.length})</h2>`:wr?`<h2>Matching droids you still need (${l.length})</h2>`:"")+`<div class="grid">${l.map(n=>card(n)).join("")}</div>`:fl.length?"":`<div class="empty">No droids found</div>`)+(fl.length?`<h2>Fusion recipes (${fl.length})</h2><div class="grid">${fl.map(fcard).join("")}</div>`:"");
+ }else if(S.tab==="fus"){out.innerHTML=fusView(cur)
  }else{
   const l=D.filter(r=>r.n>cur+1),sh=S.more?l:l.slice(0,4);
-  out.innerHTML=sh.map(r=>`<h2>Rebirth ${r.n} &bull; ${r.c} Credits</h2><div class="grid fit">${r.d.map(d=>card(d.name,r.n)).join("")}</div>`).join("")+(l.length>4?`<button class="more" data-more="1">${S.more?"Show fewer":"Show all "+l.length+" upcoming rebirths"}</button>`:"")||`<div class="empty">Nothing further coming up</div>`;
+  out.innerHTML=sh.map(r=>`<h2>Rebirth ${r.n} &bull; <span class="cr">${r.c} Credits</span></h2><div class="grid fit">${r.d.map(d=>card(d.name,r.n)).join("")}</div>`).join("")+(l.length>4?`<button class="more" data-more="1">${S.more?"Show fewer":"Show all "+l.length+" upcoming rebirths"}</button>`:"")||`<div class="empty">Nothing further coming up</div>`;
  }
 }
 document.addEventListener("click",e=>{
@@ -620,7 +774,9 @@ document.addEventListener("click",e=>{
  else if(d.lk)S.look=S.look===false;
  else if(d.theme)S.theme=d.theme;
  else if(d.scale)S.scale=Math.min(1.5,Math.max(.8,Math.round(((S.scale||1)+.1*+d.scale)*10)/10));
- else if(d.t!==undefined){const n=d.n,t=+d.t;P().own[n]=own(n)===t?t-1:t}
+ else if(d.kc){const n=d.kn;P().col=P().col||{};if(colOf(n)===d.kc)delete P().col[n];else{P().col[n]=d.kc;P().own[n]=Math.max(own(n),7)}}
+ else if(d.fz){P().fused=P().fused||{};P().fused[d.fz]=!P().fused[d.fz]}
+ else if(d.t!==undefined){const n=d.n,t=+d.t;P().own[n]=own(n)===t?t-1:t;if(own(n)<7&&P().col)delete P().col[n]}
  else if(d.go){P().cur++;window.scrollTo({top:0,behavior:"smooth"})}
  else if(d.s)P().cur+=+d.s;
  else if(d.v)S.tab=d.v;
