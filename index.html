@@ -313,6 +313,15 @@ button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
 :root[data-theme="glass"] .ing .ck{color:#16743a}
 :root[data-theme="glass"] .fw{color:#a45f00}:root[data-theme="glass"] .fw b{color:#7a4500}
 :root[data-theme="glass"] .rdy2{background:rgba(52,199,89,.2);border-color:rgba(52,199,89,.6);color:#16743a}
+
+.ing.sel{outline:2px solid var(--acc);outline-offset:1px}
+.ing .pt{font-size:10px;font-weight:800;color:var(--mut);margin-left:2px;letter-spacing:.3px}
+.fres{font-size:12px;font-weight:700;color:var(--ok);margin-top:6px}.fres span{color:var(--mut);font-weight:600}.fres em{font-style:normal;color:#ffc266}
+.cp{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.cph{display:flex;align-items:center;justify-content:space-between;font-size:13px}.cpd{padding:3px 10px;font-size:12px;font-weight:700}
+.cpl,.cpa{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.cpa span,.cpn{font-size:11px;font-weight:600;color:var(--mut)}
+.cpc{padding:4px 9px;border-radius:7px;font-size:11px;font-weight:800;border:0;cursor:default}button.cpc{cursor:pointer}
+.ca{padding:5px 9px;border-radius:7px;font-size:11px;font-weight:800;border:0}
 .cr{text-transform:none}
 .fnote{color:var(--mut);font-size:13px;margin:4px 4px 0}
 :root[data-theme="glass"] .fc{background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.3) 55%,rgba(255,255,255,.5));box-shadow:var(--gs)}
@@ -695,7 +704,7 @@ function load(){
  D.forEach(r=>{r.d.forEach(d=>{(R[d.name]=R[d.name]||[]).push({rb:r.n,t:d.t,k:d.k});if(r.all)(SELL[d.name]=SELL[d.name]||[]).push(r.n)});r.s.forEach(n=>(SELL[n]=SELL[n]||[]).push(r.n))});
  NAMES=Object.keys(R).sort((a,b)=>a.localeCompare(b));
  REC=(p.rec||"").split("\n").filter(Boolean).map(l=>{const[n,name,ing,pct]=l.split("|"),m={};ing.split(" + ").forEach(x=>m[x]=(m[x]||0)+1);return{n:+n,name,ing:Object.entries(m).map(([a,c])=>({n:a,c})),pct:+pct}});FUS={};REC.forEach(r=>FUS[r.name]=r);
- S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};S.p[p.id].col=S.p[p.id].col||{};S.p[p.id].fused=S.p[p.id].fused||{};S.p[p.id].fh=S.p[p.id].fh||{};
+ S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};S.p[p.id].col=S.p[p.id].col||{};S.p[p.id].fused=S.p[p.id].fused||{};S.p[p.id].fh=S.p[p.id].fh||{};S.p[p.id].cp=S.p[p.id].cp||{};S.p[p.id].fc=S.p[p.id].fc||{};
 }
 const KEY="droidTrackerV3";let S={path:"sr",p:{},tab:"up",more:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -725,19 +734,34 @@ const chips=(n,o,t)=>{let c=0;for(let i=Math.max(o,0)+1;i<=t;i++)c+=CC[rar(n)][i
 const rbadge=n=>`<span class="rar" style="color:${RC[rar(n)]};border-color:${RC[rar(n)]}">${RK[rar(n)]}</span>`;
 const route=(n,from,lab,hl)=>{const l=R[n].filter(r=>r.rb>from),g=[];l.forEach(r=>{const p=g[g.length-1];if(p&&p.t===r.t&&p.k===r.k)p.rbs.push(r.rb);else g.push({t:r.t,k:r.k,rbs:[r.rb]})});return l.length?`<div class="route"><span>${lab}</span>${g.map(r=>`<span class="rc t${r.t}${r.k?" k"+r.k:""} l${met(n,r)?" got":""}${r.rbs.includes(hl)?" hl":""}" title="${tl(r)}">${kd(r.k)}R${r.rbs.join(" &middot; R")}</span>`).join("")}</div>`:""};
 const gc=(n,o,t)=>{const c=!S.chipsOff&&t>0&&t>o?chips(n,o,t):0;if(!c)return"";const bd=[];for(let i=Math.max(o,0)+1;i<=t;i++)bd.push(TN[i]+" "+CC[rar(n)][i-1].toLocaleString());return`<span class="gc" title="${bd.join(" + ")}">+ ${c.toLocaleString()} for ${TN[t]}</span>`};
-const hv=(r,i)=>Math.min(i.c,(P().fh||{})[r.name+"|"+i.n]||0),ready=r=>r.ing.every(i=>hv(r,i)>=i.c);
-const warns=(r,i)=>{const cur=P().cur,fu=P().fused||{},w=[],l=(R[i.n]||[]).filter(x=>x.rb>cur);if(l.length)w.push("needed again at R"+[...new Set(l.map(x=>x.rb))].slice(0,4).join(", R"));const o=REC.filter(x=>x!==r&&x.n>cur&&!fu[x.name]&&x.ing.some(y=>y.n===i.n));if(o.length)w.push("also used in "+o.map(x=>x.name+" (R"+x.n+")").join(", "));return w};
-const ingp=r=>r.ing.map(i=>{const h=hv(r,i),full=h>=i.c,wn=warns(r,i).length;return `<button type="button" class="ing${full?" have":h?" part":""}" data-fi="${r.name}|${i.n}" aria-pressed="${full}" title="${full?"Have it. Tap to clear":"Tap when you have this droid"}">${full?'<span class="ck">&#10003;</span>':`<i style="background:${RC[rar(i.n)]}"></i>`}${i.n}${i.c>1?`<b>${h&&!full?h+"/"+i.c:"&times;"+i.c}</b>`:""}${wn?'<em class="wi" title="Needed elsewhere">!</em>':""}</button>`}).join("");
+let FA={};
+const copiesOf=n=>{const a=[];if(own(n)>=0)a.push(own(n));return a.concat((P().cp||{})[n]||[])};
+function calcFuse(){const cur=P().cur,fu=P().fused||{},pool={},out={};
+ const get=n=>pool[n]||(pool[n]=(()=>{const a=copiesOf(n).sort((x,y)=>x-y);if(R[n]&&R[n].some(x=>x.rb>cur)&&a.length)a.pop();return a})());
+ REC.filter(r=>r.n>cur&&!fu[r.name]).sort((a,b)=>a.n-b.n).forEach(r=>{const f=(R[r.name]||[]).find(x=>x.rb>=r.n),tt=f?f.t:0,picks={};let ok=true,mn=9;
+  r.ing.forEach(i=>{const p=get(i.n),got=[];for(let k=0;k<i.c;k++){let ix=p.findIndex(t=>t>=tt);if(ix<0)ix=p.length-1;if(ix<0)break;got.push(p.splice(ix,1)[0])}picks[i.n]=got;if(got.length<i.c)ok=false;got.forEach(t=>{mn=Math.min(mn,t)})});
+  out[r.name]={picks,ready:ok,res:ok?mn:null,tt}});
+ return out}
+const hv=(r,i)=>{if((P().fused||{})[r.name])return i.c;const a=FA[r.name];return a?Math.min(i.c,(a.picks[i.n]||[]).length):0},ready=r=>!!(FA[r.name]&&FA[r.name].ready);
+const addCopy=(g,t)=>{if(own(g)<0)P().own[g]=t;else{P().cp=P().cp||{};(P().cp[g]=P().cp[g]||[]).push(t)}};
+const consume=(g,t)=>{P().cp=P().cp||{};const cp=P().cp[g]||[],k=cp.indexOf(t);if(k>=0)cp.splice(k,1);else if(own(g)===t){if(cp.length){const mx=Math.max(...cp);cp.splice(cp.indexOf(mx),1);P().own[g]=mx}else delete P().own[g]}};
+const fres=r=>{const a=FA[r.name];if(!a||!a.ready||(P().fused||{})[r.name])return "";const f=(R[r.name]||[]).find(x=>x.rb>=r.n);return `<div class="fres">Result: <b>${TN[a.res]}</b> <span>(lowest ingredient)</span>${f&&a.res<f.t?` &middot; <em>needs ${TN[f.t]} for R${f.rb}, upgrade after fusing</em>`:""}</div>`};
+const cpanel=n=>{const ex=(P().cp||{})[n]||[],o=own(n),lat=(R[n]||[]).filter(x=>x.rb>P().cur);return `<div class="cp"><div class="cph"><b>${n} copies</b><button type="button" class="cpd" data-cdone="1">Done</button></div><div class="cpl">${o>=0?`<span class="cpc t${o} l" title="Main copy, set on the tier bar">${AB[o]} &middot; main</span>`:'<span class="cpn">No copy yet</span>'}${ex.map((t,k)=>`<button type="button" class="cpc t${t} l" data-cx="${n}|${k}" title="Remove this copy">${AB[t]} &times;</button>`).join("")}</div><div class="cpa"><span>Add a copy:</span>${AB.map((a,t)=>`<button type="button" class="ca t${t} l" data-ca="${n}|${t}">${a}</button>`).join("")}</div>${lat.length?`<div class="cpn">Your best copy is kept for R${lat[0].rb}, so it is not used for fusion.</div>`:""}</div>`};
+const cpo=r=>S.cadd&&r.ing.some(i=>i.n===S.cadd)?cpanel(S.cadd):"";
+const ready_=0;
+const warns=(r,i)=>{const cur=P().cur,fu=P().fused||{},w=[],l=(R[i.n]||[]).filter(x=>x.rb>cur),o=REC.filter(x=>x!==r&&x.n>cur&&!fu[x.name]&&x.ing.some(y=>y.n===i.n));if(!l.length&&!o.length)return w;const need=i.c+o.reduce((a,x)=>a+x.ing.find(y=>y.n===i.n).c,0)+(l.length?1:0),have=copiesOf(i.n).length;if(have>=need)return w;if(l.length)w.push("needed again at R"+[...new Set(l.map(x=>x.rb))].slice(0,4).join(", R"));if(o.length)w.push("also used in "+o.map(x=>x.name+" (R"+x.n+")").join(", "));w.push("you have "+have+" of "+need);return w};
+const ingp=r=>r.ing.map(i=>{const h=hv(r,i),full=h>=i.c,wn=warns(r,i).length,pk=(FA[r.name]&&FA[r.name].picks[i.n])||[];return `<button type="button" class="ing${full?" have":h?" part":""}${S.cadd===i.n?" sel":""}" data-fi="${r.name}|${i.n}" aria-pressed="${full}" title="Tap to manage your ${i.n} copies">${full?'<span class="ck">&#10003;</span>':`<i style="background:${RC[rar(i.n)]}"></i>`}${i.n}${i.c>1?`<b>${h&&!full?h+"/"+i.c:"&times;"+i.c}</b>`:""}${pk.length&&full?`<small class="pt">${pk.map(t=>AB[t]).join("&middot;")}</small>`:""}${wn?'<em class="wi" title="Needed elsewhere">!</em>':""}</button>`}).join("");
 const fzw=r=>r.ing.map(i=>{const w=warns(r,i);return w.length?`<div class="fw">&#9888; <b>${i.n}</b> ${w.join(" &middot; ")}</div>`:""}).join("");
 const rdyb=r=>ready(r)&&!(P().fused||{})[r.name]?'<span class="rdy2">&#10003; Ready to fuse</span>':"";
-const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}${rdyb(r)}</div>${fzw(r)}`:""};
-function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span>${rdyb(r)}</div><div class="fi">${ingp(r)}</div>${fzw(r)}${route(r.name,cur,"Needed:")}<button class="fzb${f?" on":""}" data-fz="${r.name}">${f?"&#10003; Fused":"Mark as fused"}</button></div>`}
+const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}${rdyb(r)}</div>${fzw(r)}${fres(r)}${cpo(r)}`:""};
+function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span>${rdyb(r)}</div><div class="fi">${ingp(r)}</div>${fzw(r)}${fres(r)}${cpo(r)}${route(r.name,cur,"Needed:")}<button class="fzb${f?" on":""}" data-fz="${r.name}">${f?"&#10003; Fused":"Mark as fused"}</button></div>`}
 function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.filter(r=>!fu[r.name]),done=td.filter(r=>fu[r.name]),tot={};open.forEach(r=>r.ing.forEach(i=>tot[i.n]=(tot[i.n]||0)+i.c-hv(r,i)));const nr=open.filter(ready).length,tt=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  if(!td.length)return `<div class="empty">No fusion droids left on this path</div>`;
  return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(open.length?`<div class="okm${nr?"":" mute"}">${nr?"&#10003; "+nr+" of "+open.length+" ready to fuse":"Tap an ingredient when you have it to track what is ready"}</div>`:"")+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:open.length?`<div class="okm">&#10003; You have everything for the remaining fusions</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")}
 let armT,PM=null;function arm(k){S.arm=k;clearTimeout(armT);armT=setTimeout(()=>{if(S.arm===k){S.arm=null;render()}},10000);render()}
 function dd(id,items,sel,label,right){return `<div class="dd${right?" r":""}${S.open===id?" open":""}"><button class="ddb" data-dd="${id}"><span>${label}</span><span>&#9662;</span></button><div class="ddl">${items.map(i=>`<button class="ddi${i.v==sel?" sel":""}" data-pick="${id}" data-v="${i.v}">${i.l}</button>`).join("")}</div></div>`}
 function render(){
+ FA=calcFuse();
  const cur=P().cur,max=D.length,nx=D.find(r=>r.n===cur+1);
  document.getElementById("cc").checked=!S.chipsOff;document.getElementById("cm").style.display=S.chipsOff?"none":"";
  document.getElementById("cm").dataset.sel=S.cmode||"next";document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.cm===(S.cmode||"next")));
@@ -801,8 +825,13 @@ document.addEventListener("click",e=>{
  else if(d.theme)S.theme=d.theme;
  else if(d.scale)S.scale=Math.min(1.5,Math.max(.8,Math.round(((S.scale||1)+.1*+d.scale)*10)/10));
  else if(d.kc){const n=d.kn;P().col=P().col||{};if(colOf(n)===d.kc)delete P().col[n];else{P().col[n]=d.kc;P().own[n]=Math.max(own(n),7)}}
- else if(d.fi){const[rn,gn]=d.fi.split("|"),r=FUS[rn],ig=r&&r.ing.find(x=>x.n===gn);if(ig){P().fh=P().fh||{};const c=P().fh[d.fi]||0;P().fh[d.fi]=c>=ig.c?0:c+1}}
- else if(d.fz){P().fused=P().fused||{};P().fused[d.fz]=!P().fused[d.fz]}
+ else if(d.fi){const g=d.fi.split("|")[1];S.cadd=S.cadd===g?null:g}
+ else if(d.cdone)S.cadd=null
+ else if(d.ca){const[g,t]=d.ca.split("|");addCopy(g,+t)}
+ else if(d.cx){const[g,k]=d.cx.split("|");(P().cp[g]||[]).splice(+k,1)}
+ else if(d.fz){const nm=d.fz;P().fused=P().fused||{};P().fc=P().fc||{};
+  if(!P().fused[nm]){const a=FA[nm],pv=own(nm);P().fused[nm]=true;if(a&&a.ready){const used=[];Object.entries(a.picks).forEach(([g,ts])=>ts.forEach(t=>{consume(g,t);used.push([g,t])}));if(a.res>pv)P().own[nm]=a.res;P().fc[nm]={used,prev:pv}}}
+  else{P().fused[nm]=false;const f=P().fc[nm];if(f){f.used.forEach(([g,t])=>addCopy(g,t));if(f.prev<0)delete P().own[nm];else P().own[nm]=f.prev;delete P().fc[nm]}}}
  else if(d.t!==undefined){const n=d.n,t=+d.t;P().own[n]=own(n)===t?t-1:t;if(own(n)<7&&P().col)delete P().col[n]}
  else if(d.go){P().cur++;window.scrollTo({top:0,behavior:"smooth"})}
  else if(d.s)P().cur+=+d.s;
@@ -831,7 +860,7 @@ function openModal(){const m=document.getElementById("modal"),n=PATHS.find(p=>p.
 function closeModal(){document.getElementById("modal").classList.remove("show");try{if(lastF)lastF.focus()}catch(e){}}
 document.addEventListener("keydown",e=>{const m=document.getElementById("modal");if(!m.classList.contains("show"))return;if(e.key==="Escape"){closeModal()}else if(e.key==="Tab"){const bs=[...m.querySelectorAll("button")],i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}});
 window.addEventListener("scroll",()=>document.getElementById("toTop").classList.toggle("show",window.scrollY>500),{passive:true});
-S.arm=null;S.open=null;S.rar=S.rar||{};load();render();
+S.arm=null;S.open=null;S.cadd=null;S.rar=S.rar||{};load();render();
 (function(){const t=document.querySelector(".lgt"),k=document.querySelector(".lgk");if(!t||!k)return;const f=()=>{if(t.offsetWidth){k.style.width=t.offsetWidth+"px";k.style.height=t.offsetHeight+"px"}};f();addEventListener("resize",f);try{document.fonts.ready.then(f);document.fonts.addEventListener("loadingdone",f)}catch(e){}})();
 </script>
 </body>
