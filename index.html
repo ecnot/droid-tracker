@@ -299,6 +299,20 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 :root .rc.l.kP{background:linear-gradient(180deg,#b886ff,#8a46f0);color:#fff}
 :root .rc.l.kY{background:linear-gradient(180deg,#ffe775,#f2bf1c);color:#3a2900}
 .rc.l.kG .kd,.rc.l.kB .kd,.rc.l.kP .kd,.rc.l.kY .kd{display:none}
+
+button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
+.ing .ck{color:#5fd38d;font-weight:900;font-size:12px;margin-right:-2px}
+.ing.have{border-color:#2f9d62;background:color-mix(in srgb,#2f9d62 24%,var(--in));color:#aef5c8}
+.ing.part{border-color:var(--gold)}
+.ing .wi{font-style:normal;background:#f0a020;color:#2a1a00;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;margin-left:-1px}
+.fw{font-size:12px;color:#ffc266;margin-top:6px;line-height:1.35}.fw b,.ing b{font-size:inherit}.fw b{color:#ffd28a}
+.rdy2{margin-left:auto;background:#17462c;color:#8ff0b6;border:1px solid #2f9d62;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.okm.mute{color:var(--mut)}
+#out>.okm{margin:10px 4px 0;font-size:14px}
+:root[data-theme="glass"] .ing.have{background:rgba(52,199,89,.22);border-color:rgba(52,199,89,.6);color:#16743a}
+:root[data-theme="glass"] .ing .ck{color:#16743a}
+:root[data-theme="glass"] .fw{color:#a45f00}:root[data-theme="glass"] .fw b{color:#7a4500}
+:root[data-theme="glass"] .rdy2{background:rgba(52,199,89,.2);border-color:rgba(52,199,89,.6);color:#16743a}
 .cr{text-transform:none}
 .fnote{color:var(--mut);font-size:13px;margin:4px 4px 0}
 :root[data-theme="glass"] .fc{background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,255,255,.3) 55%,rgba(255,255,255,.5));box-shadow:var(--gs)}
@@ -681,7 +695,7 @@ function load(){
  D.forEach(r=>{r.d.forEach(d=>{(R[d.name]=R[d.name]||[]).push({rb:r.n,t:d.t,k:d.k});if(r.all)(SELL[d.name]=SELL[d.name]||[]).push(r.n)});r.s.forEach(n=>(SELL[n]=SELL[n]||[]).push(r.n))});
  NAMES=Object.keys(R).sort((a,b)=>a.localeCompare(b));
  REC=(p.rec||"").split("\n").filter(Boolean).map(l=>{const[n,name,ing,pct]=l.split("|"),m={};ing.split(" + ").forEach(x=>m[x]=(m[x]||0)+1);return{n:+n,name,ing:Object.entries(m).map(([a,c])=>({n:a,c})),pct:+pct}});FUS={};REC.forEach(r=>FUS[r.name]=r);
- S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};S.p[p.id].col=S.p[p.id].col||{};S.p[p.id].fused=S.p[p.id].fused||{};
+ S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};S.p[p.id].col=S.p[p.id].col||{};S.p[p.id].fused=S.p[p.id].fused||{};S.p[p.id].fh=S.p[p.id].fh||{};
 }
 const KEY="droidTrackerV3";let S={path:"sr",p:{},tab:"up",more:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -711,12 +725,16 @@ const chips=(n,o,t)=>{let c=0;for(let i=Math.max(o,0)+1;i<=t;i++)c+=CC[rar(n)][i
 const rbadge=n=>`<span class="rar" style="color:${RC[rar(n)]};border-color:${RC[rar(n)]}">${RK[rar(n)]}</span>`;
 const route=(n,from,lab,hl)=>{const l=R[n].filter(r=>r.rb>from),g=[];l.forEach(r=>{const p=g[g.length-1];if(p&&p.t===r.t&&p.k===r.k)p.rbs.push(r.rb);else g.push({t:r.t,k:r.k,rbs:[r.rb]})});return l.length?`<div class="route"><span>${lab}</span>${g.map(r=>`<span class="rc t${r.t}${r.k?" k"+r.k:""} l${met(n,r)?" got":""}${r.rbs.includes(hl)?" hl":""}" title="${tl(r)}">${kd(r.k)}R${r.rbs.join(" &middot; R")}</span>`).join("")}</div>`:""};
 const gc=(n,o,t)=>{const c=!S.chipsOff&&t>0&&t>o?chips(n,o,t):0;if(!c)return"";const bd=[];for(let i=Math.max(o,0)+1;i<=t;i++)bd.push(TN[i]+" "+CC[rar(n)][i-1].toLocaleString());return`<span class="gc" title="${bd.join(" + ")}">+ ${c.toLocaleString()} for ${TN[t]}</span>`};
-const ingp=r=>r.ing.map(i=>`<span class="ing"><i style="background:${RC[rar(i.n)]}"></i>${i.n}${i.c>1?`<b>&times;${i.c}</b>`:""}</span>`).join("");
-const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}</div>`:""};
-function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span></div><div class="fi">${ingp(r)}</div>${route(r.name,cur,"Needed:")}<button class="fzb${f?" on":""}" data-fz="${r.name}">${f?"&#10003; Fused":"Mark as fused"}</button></div>`}
-function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.filter(r=>!fu[r.name]),done=td.filter(r=>fu[r.name]),tot={};open.forEach(r=>r.ing.forEach(i=>tot[i.n]=(tot[i.n]||0)+i.c));const tt=Object.entries(tot).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+const hv=(r,i)=>Math.min(i.c,(P().fh||{})[r.name+"|"+i.n]||0),ready=r=>r.ing.every(i=>hv(r,i)>=i.c);
+const warns=(r,i)=>{const cur=P().cur,fu=P().fused||{},w=[],l=(R[i.n]||[]).filter(x=>x.rb>cur);if(l.length)w.push("needed again at R"+[...new Set(l.map(x=>x.rb))].slice(0,4).join(", R"));const o=REC.filter(x=>x!==r&&x.n>cur&&!fu[x.name]&&x.ing.some(y=>y.n===i.n));if(o.length)w.push("also used in "+o.map(x=>x.name+" (R"+x.n+")").join(", "));return w};
+const ingp=r=>r.ing.map(i=>{const h=hv(r,i),full=h>=i.c,wn=warns(r,i).length;return `<button type="button" class="ing${full?" have":h?" part":""}" data-fi="${r.name}|${i.n}" aria-pressed="${full}" title="${full?"Have it. Tap to clear":"Tap when you have this droid"}">${full?'<span class="ck">&#10003;</span>':`<i style="background:${RC[rar(i.n)]}"></i>`}${i.n}${i.c>1?`<b>${h&&!full?h+"/"+i.c:"&times;"+i.c}</b>`:""}${wn?'<em class="wi" title="Needed elsewhere">!</em>':""}</button>`}).join("");
+const fzw=r=>r.ing.map(i=>{const w=warns(r,i);return w.length?`<div class="fw">&#9888; <b>${i.n}</b> ${w.join(" &middot; ")}</div>`:""}).join("");
+const rdyb=r=>ready(r)&&!(P().fused||{})[r.name]?'<span class="rdy2">&#10003; Ready to fuse</span>':"";
+const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}${rdyb(r)}</div>${fzw(r)}`:""};
+function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span>${rdyb(r)}</div><div class="fi">${ingp(r)}</div>${fzw(r)}${route(r.name,cur,"Needed:")}<button class="fzb${f?" on":""}" data-fz="${r.name}">${f?"&#10003; Fused":"Mark as fused"}</button></div>`}
+function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.filter(r=>!fu[r.name]),done=td.filter(r=>fu[r.name]),tot={};open.forEach(r=>r.ing.forEach(i=>tot[i.n]=(tot[i.n]||0)+i.c-hv(r,i)));const nr=open.filter(ready).length,tt=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  if(!td.length)return `<div class="empty">No fusion droids left on this path</div>`;
- return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")}
+ return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(open.length?`<div class="okm${nr?"":" mute"}">${nr?"&#10003; "+nr+" of "+open.length+" ready to fuse":"Tap an ingredient when you have it to track what is ready"}</div>`:"")+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:open.length?`<div class="okm">&#10003; You have everything for the remaining fusions</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")}
 let armT,PM=null;function arm(k){S.arm=k;clearTimeout(armT);armT=setTimeout(()=>{if(S.arm===k){S.arm=null;render()}},10000);render()}
 function dd(id,items,sel,label,right){return `<div class="dd${right?" r":""}${S.open===id?" open":""}"><button class="ddb" data-dd="${id}"><span>${label}</span><span>&#9662;</span></button><div class="ddl">${items.map(i=>`<button class="ddi${i.v==sel?" sel":""}" data-pick="${id}" data-v="${i.v}">${i.l}</button>`).join("")}</div></div>`}
 function render(){
@@ -783,6 +801,7 @@ document.addEventListener("click",e=>{
  else if(d.theme)S.theme=d.theme;
  else if(d.scale)S.scale=Math.min(1.5,Math.max(.8,Math.round(((S.scale||1)+.1*+d.scale)*10)/10));
  else if(d.kc){const n=d.kn;P().col=P().col||{};if(colOf(n)===d.kc)delete P().col[n];else{P().col[n]=d.kc;P().own[n]=Math.max(own(n),7)}}
+ else if(d.fi){const[rn,gn]=d.fi.split("|"),r=FUS[rn],ig=r&&r.ing.find(x=>x.n===gn);if(ig){P().fh=P().fh||{};const c=P().fh[d.fi]||0;P().fh[d.fi]=c>=ig.c?0:c+1}}
  else if(d.fz){P().fused=P().fused||{};P().fused[d.fz]=!P().fused[d.fz]}
  else if(d.t!==undefined){const n=d.n,t=+d.t;P().own[n]=own(n)===t?t-1:t;if(own(n)<7&&P().col)delete P().col[n]}
  else if(d.go){P().cur++;window.scrollTo({top:0,behavior:"smooth"})}
