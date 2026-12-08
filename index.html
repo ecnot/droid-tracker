@@ -330,6 +330,52 @@ button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
 :root[data-theme="glass"] .kcp .kb.on{border-color:#1b2a4a;box-shadow:0 0 0 2px #fff,inset 0 -3px 5px #0003,inset 0 2px 3px #fff8}
 :root[data-theme="glass"] .fzb.on{background:rgba(52,199,89,.22);border-color:rgba(52,199,89,.6);color:#16743a}
 :root[data-theme="glass"] .nxb{color:#0a5fd6;background:rgba(10,132,255,.14)}
+.hsplit{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start}.hsplit.fcol{grid-template-columns:minmax(0,1fr) 190px}.hl{min-width:0}
+.fp{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:10px;display:flex;flex-direction:column;gap:10px;position:sticky;top:10px;max-height:calc(100vh - 24px);overflow:auto}
+.fpt{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:6px 6px;font-weight:800;color:var(--tx);text-align:left;font-size:15px}.fpt .fps{margin-left:auto;font-size:12px;font-weight:700;color:var(--mut)}.fpt .fps.ok{color:var(--ok)}.fpt svg{flex:none;transition:transform .2s}.fp.shut .fpt svg{transform:rotate(-90deg)}
+.fp.shut{padding:4px 6px}.fp.shut .fpt{flex-wrap:wrap;gap:2px 8px}.fp.shut .fps{margin-left:0}
+.fneed{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 6px}.fnl{color:var(--acc);text-transform:uppercase;letter-spacing:.5px;font-size:10px;font-weight:800;margin-right:2px}.fneed .ing{padding:3px 9px;font-size:12px}
+.fgh{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);padding:0 6px}
+.fp .okm{padding:0 8px;font-size:13px}.fp .fnote{padding:0 8px;font-size:12px}
+.fpl{font-size:12px;font-weight:700;padding:7px 10px}
+.fzs{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;font-size:12px;font-weight:700;border-radius:999px;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}.fzs.rdy{background:#17462c;border-color:#2f9d62;color:#8ff0b6}.fzs.on{color:var(--mut)}
+.fzb.rd{background:var(--acc);color:#1b1004;border-color:var(--acc)}
+@media (max-width:1000px){.hsplit,.hsplit.fcol{grid-template-columns:1fr}.fp{position:static;max-height:none}}
+:root[data-theme="glass"] .fp{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.88)}:root[data-theme="glass"] .fzs.rdy{background:rgba(52,199,89,.22);border-color:rgba(52,199,89,.6);color:#16743a}
+.hsplit{grid-template-columns:minmax(0,1fr) 320px}.hsplit.fcol{grid-template-columns:minmax(0,1fr) 54px}
+.fp{padding:10px;gap:8px}.fp.shut{padding:0;align-items:stretch;overflow:visible}
+.fph{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 4px;font-size:16px}
+.fph .fpt{width:auto;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--in)}
+.fp.shut .fpt{flex-direction:column;justify-content:center;gap:10px;padding:14px 0;border:0;background:none;width:100%;text-align:center;font-size:20px}
+.fpi{font-size:22px;line-height:1}.fpb{min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--line);color:var(--mut)}.fpb.ok{background:#2f9d62;color:#fff}
+.fr{background:var(--in);border:1px solid var(--line);border-radius:12px;overflow:hidden}.fr.rdy{border-color:#2f9d62;background:color-mix(in srgb,#2f9d62 9%,var(--in))}
+.frh{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 4px}.frt{flex:1;display:flex;align-items:center;gap:9px;border:0;background:none;padding:9px 8px;text-align:left;min-width:0}.frt b{font-size:16px}
+.frn{font-size:11px;font-weight:800;color:var(--mut);min-width:26px}.frs{font-size:12px;color:var(--mut);font-weight:700;padding-right:6px;white-space:nowrap}
+.frb{padding:0 10px 12px;display:flex;flex-direction:column;gap:10px}.frb .fi{display:flex;flex-wrap:wrap;gap:6px}.frr{font-size:13px;color:var(--mut)}.frr b{color:var(--ok)}.frr span{color:#ffc266}
+.fr .fzb{align-self:auto;font-size:13px;padding:7px 14px}
+.fp.shut .fpt svg,.fp .fpt svg{transform:none!important}
+.tiers button.t7.l.kG{background:linear-gradient(180deg,#6ff08c,#2fc454);color:#06310f;text-shadow:none;box-shadow:inset 0 1px 0 #fff6}
+.tiers button.t7.l.kB{background:linear-gradient(180deg,#68b6ff,#2a7fe6);color:#04204a;text-shadow:none;box-shadow:inset 0 1px 0 #fff6}
+.tiers button.t7.l.kP{background:linear-gradient(180deg,#b886ff,#8a46f0);color:#fff;text-shadow:none;box-shadow:inset 0 1px 0 #fff4}
+.tiers button.t7.l.kY{background:linear-gradient(180deg,#ffe775,#f2bf1c);color:#3a2900;text-shadow:none;box-shadow:inset 0 1px 0 #fff6}
+.tchip{display:inline-block;padding:4px 9px;border-radius:7px;font-size:11px;font-weight:800;white-space:nowrap;line-height:1.2}.tchip.low{box-shadow:0 0 0 2px #ffc266;color-scheme:dark}
+.kt{position:absolute;left:0;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--pan);border:1px solid var(--hb,var(--line));box-shadow:0 16px 40px -8px #000d;opacity:0;transform:scale(.5);pointer-events:none;transition:transform .24s cubic-bezier(.2,1.35,.4,1),opacity .14s;white-space:nowrap}
+.kt.show{opacity:1;transform:none;pointer-events:auto}
+.ktl{font-size:12px;color:var(--mut);font-weight:700}
+.ktb{display:flex;gap:6px}.kt .kb{padding:9px 13px;border-radius:11px;font-weight:800;font-size:13px;border:2px solid transparent;color:#101010}
+.kt .kb.kG{background:linear-gradient(180deg,#6ff08c,#2fc454)}.kt .kb.kB{background:linear-gradient(180deg,#68b6ff,#2a7fe6)}.kt .kb.kP{background:linear-gradient(180deg,#b886ff,#8a46f0);color:#fff}.kt .kb.kY{background:linear-gradient(180deg,#ffe775,#f2bf1c)}
+.kt .kb.on{border-color:#fff}.kt .kb:hover{filter:brightness(1.1)}.ktx{background:none;border:0;font-size:20px;color:var(--mut);padding:2px 8px}
+.ktc{position:absolute;left:var(--ox,50%);width:14px;height:14px;margin-left:-7px;background:var(--pan);border:1px solid var(--hb,var(--line));transform:rotate(45deg)}
+.kt.dn .ktc{bottom:-8px;border-top:0;border-left:0}.kt.upc .ktc{top:-8px;border-bottom:0;border-right:0}
+@media (max-width:480px){.kt{flex-wrap:wrap;white-space:normal;max-width:calc(100vw - 16px)}}
+@media (prefers-reduced-motion:reduce){.kt{transition:none}}
+.kt{padding:8px 10px;gap:0;border-radius:999px}.kt .ktb{gap:8px}
+.kt .kb{width:32px;height:32px;padding:0;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 1px 0 #fff6,0 2px 6px #0006;transition:transform .15s}.kt .kb:hover{transform:scale(1.15);filter:none}.kt .kb.on{border-color:#fff}
+.kt .kb{border:0;background-origin:border-box;background-repeat:no-repeat;box-shadow:inset 0 -2px 0 #0002,0 2px 6px #0006}.kt .kb.on{box-shadow:0 0 0 2px var(--pan),0 0 0 4px #fff}
+.fuc{display:inline-flex;align-items:center;gap:4px;background:#2a2150;color:#c9b2ff;border:1px solid #5a47a8;border-radius:6px;padding:2px 8px;font-weight:800;font-size:11px}
+.route.fu2>span:first-child{color:#c3a8ff}
+.fact{display:flex;align-items:center;gap:10px}
+:root[data-theme="glass"] .fuc{background:rgba(140,100,255,.16);color:#5a2fc2;border-color:rgba(140,100,255,.45)}
 </style>
 </head>
 <body>
@@ -344,6 +390,7 @@ button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
  <div id="soldBox"></div>
 </div>
 <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><h3 id="mt">Reset path?</h3><p id="mp"></p><div class="mact"><button data-m="x">Cancel</button><button data-m="ok" class="mdanger">Reset path</button></div></div></div>
+<div id="kt" class="kt" role="dialog" aria-label="Choose Kyber colour"></div>
 <button id="toTop" class="totop" data-top="1" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
 <script>
 const TN=["Base","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"],AB=["BAS","GLD","DIA","RNB","BES","GAL","STL","KYB"],CD={DF:0,GD:1,DM:2,RB:3,BK:4,GL:5,ST:6,KY:7};
@@ -718,13 +765,13 @@ const tl=r=>TN[r.t]+(r.k?" "+CN[r.k]:"");
 const kd=k=>k?`<i class="kd k${k}"></i>`:"";
 const tlh=r=>kd(r.k)+tl(r);
 const hasK=n=>R[n].some(r=>r.k&&r.rb>P().cur);
-const kpick=n=>hasK(n)?`<div class="kcp"><span>Kyber colour</span>${KCL.map(k=>`<button class="kb k${k}${colOf(n)===k?" on":""}" data-kn="${n}" data-kc="${k}" title="${CN[k]}" aria-label="${CN[k]} kyber" aria-pressed="${colOf(n)===k}"></button>`).join("")}</div>`:"";
-const tiers=n=>`<div class="tiers">${AB.map((a,i)=>`<button class="t${i}${i<=own(n)?" l":""}" data-n="${n}" data-t="${i}"><span class="ab">${a}</span><span class="fu">${TN[i]}</span></button>`).join("")}</div>`;
+const kpick=n=>"";
+const tiers=n=>`<div class="tiers">${AB.map((a,i)=>`<button class="t${i}${i<=own(n)?" l":""}${i===7&&i<=own(n)&&colOf(n)?" k"+colOf(n):""}" data-n="${n}" data-t="${i}"><span class="ab">${a}</span><span class="fu">${TN[i]}</span></button>`).join("")}</div>`;
 function card(n,ctx){
  const cur=P().cur,o=own(n),rs=R[n].filter(r=>r.rb>cur),unmet=rs.find(r=>!met(n,r)),all=rs.map(r=>"R"+r.rb+" "+AB[r.t]).join(" &rarr; "),up=unmet&&rs.find(r=>r.t>unmet.t),mx=rs.length?Math.max(...rs.map(r=>r.t)):0,last=S.cmode==="last";
- const sold=P().sold[n]&&!rs.length;if(sold)return"";
- const cq=ctx&&R[n].find(r=>r.rb===ctx),hl=cq?cq.rb:unmet?unmet.rb:0,done=cq?met(n,cq):rs.length&&!unmet,g=cq?(met(n,cq)?`<div class="goal ok"><span>&#10003; ${tlh(cq)}</span></div>`:`<div class="goal"><span>${ctx===cur+1?"&#9889;":"&#128274;"} ${tlh(cq)} for R${ctx}</span>${gc(n,o,last?mx:cq.t)}</div>`):!rs.length?`<div class="goal sl"><span class="badge">SELL</span><span>No longer needed</span><button class="soldbtn" data-sold="${n}">Sold</button></div>`:!unmet?`<div class="goal ok"><span>&#10003; ${tlh(rs[rs.length-1])} for R${rs.filter(r=>r.t===rs[rs.length-1].t&&r.k===rs[rs.length-1].k).map(r=>r.rb).join(", R")}</span></div>`:`<div class="goal"><span>${unmet.rb===cur+1?"&#9889;":"&#128274;"} ${tlh(unmet)} for R${unmet.rb}</span>${gc(n,o,last?mx:unmet.t)}</div>`;
- return `<div class="c${!rs.length?" fin":""}${sold?" soldc":""}${done?" okc":""}"><div class="nm"><span class="nt">${n}</span>${rbadge(n)}</div>${fz(n)}${g}${rs.length?route(n,cur,"Needed:",hl):""}<div class="sp"></div>${tiers(n)}${kpick(n)}</div>`;
+ const sold=P().sold[n]&&!rs.length;if(sold)return"";const fk=!rs.length&&usedLater(n,cur);
+ const cq=ctx&&R[n].find(r=>r.rb===ctx),hl=cq?cq.rb:unmet?unmet.rb:0,done=cq?met(n,cq):rs.length&&!unmet,g=cq?(met(n,cq)?`<div class="goal ok"><span>&#10003; ${tlh(cq)}</span></div>`:`<div class="goal"><span>${ctx===cur+1?"&#9889;":"&#128274;"} ${tlh(cq)} for R${ctx}</span>${gc(n,o,last?mx:cq.t)}</div>`):fk?`<div class="goal"><span>&#9883; Keep it for a fusion</span></div>`:!rs.length?`<div class="goal sl"><span class="badge">SELL</span><span>No longer needed</span><button class="soldbtn" data-sold="${n}">Sold</button></div>`:!unmet?`<div class="goal ok"><span>&#10003; ${tlh(rs[rs.length-1])} for R${rs.filter(r=>r.t===rs[rs.length-1].t&&r.k===rs[rs.length-1].k).map(r=>r.rb).join(", R")}</span></div>`:`<div class="goal"><span>${unmet.rb===cur+1?"&#9889;":"&#128274;"} ${tlh(unmet)} for R${unmet.rb}</span>${gc(n,o,last?mx:unmet.t)}</div>`;
+ return `<div class="c${!rs.length&&!fk?" fin":""}${sold?" soldc":""}${done?" okc":""}"><div class="nm"><span class="nt">${n}</span>${rbadge(n)}</div>${fz(n)}${g}${rs.length?route(n,cur,"Needed:",hl):""}${fuseUse(n)}<div class="sp"></div>${tiers(n)}${kpick(n)}</div>`;
 }
 const KN={C:"GONK,MOUSE,IMPERIAL PROBE,R8,CB,DRK-1 PROBE,PIT,ID10,R3,R5,B1 BATTLE",R:"2BB,A-LT,ARG,B1 SECURITY,BAL-CORE,BDX EXPLORER,B-U4D,HOV-R,EG-58,R4,R9,NAV-EX,ROLL-R,VECT-ARM,SENATE HOVERCAM",E:"AMP WALKER,B1 HEAVY,BB,GROUNDMECH,HAUL-R,LO,SEN-TRI,OPTI-POD,ORB-WALKER,R6,R2,STRIKE-ORB,GUNRUNNER,B2 HEAVY,B2 SUPER,TRAK-R,UTIL-TEC,LNG-SHOT,EGL,KT,MPH,ARM-CORE,BI-BIT,STRD-3,OPT-AR,N-UL,SCRP-R,LOM",L:"B2-RP,BB9,CYCLO-GRAV,OPTI-STRK,MECHA-DROID,MONO-WLKR,PROTO-ROLLER,R7,J09-4MN,PLNK,HV-EE,FUS-3,RO-TOR,PZ,ORB-XL,QIK-BIT,TOR-Q",M:"CYCLENS,DRFT-R,IG,KX,LOADLIFTER,RIC-1200,TRI-TEK,MO-TRAK,RIC,SNOW MOUSE,LEP,ECG,TDA,SKM-MR,SRV-O,AXI-POD,RIV-3T,MO-TRO,LOW-MO,X-ONK,KL-NK,AX-L,LUG-G"},RAR={},RK={C:"Common",R:"Rare",E:"Epic",L:"Legendary",M:"Mythic"},RC={C:"#9aa4b2",R:"#4aa3ff",E:"#b57bff",L:"#ff9f3d",M:"#ff5fa0"};
 for(const k in KN)KN[k].split(",").forEach(n=>RAR[n]=k);
@@ -743,18 +790,31 @@ function calcFuse(){const cur=P().cur,fu=P().fused||{},pool={},out={};
   out[r.name]={picks,ready:ok,res:ok?mn:null,tt}});
  return out}
 const hv=(r,i)=>{if((P().fused||{})[r.name])return i.c;const a=FA[r.name];return a?Math.min(i.c,(a.picks[i.n]||[]).length):0},ready=r=>!!(FA[r.name]&&FA[r.name].ready);
-const addCopy=(g,t)=>{if(own(g)<0)P().own[g]=t;else{P().cp=P().cp||{};(P().cp[g]=P().cp[g]||[]).push(t)}};
-const consume=(g,t)=>{P().cp=P().cp||{};const cp=P().cp[g]||[],k=cp.indexOf(t);if(k>=0)cp.splice(k,1);else if(own(g)===t){if(cp.length){const mx=Math.max(...cp);cp.splice(cp.indexOf(mx),1);P().own[g]=mx}else delete P().own[g]}};
+const setCopies=(n,a)=>{a=a.slice().sort((x,y)=>y-x);P().cp=P().cp||{};if(a.length)P().own[n]=a[0];else delete P().own[n];P().cp[n]=a.slice(1);if(own(n)<7&&P().col)delete P().col[n]};
+const addCopy=(g,t)=>setCopies(g,copiesOf(g).concat(t));
+const consume=(g,t)=>{const a=copiesOf(g),k=a.indexOf(t);if(k>=0){a.splice(k,1);setCopies(g,a)}};
 const fres=r=>{const a=FA[r.name];if(!a||!a.ready||(P().fused||{})[r.name])return "";const f=(R[r.name]||[]).find(x=>x.rb>=r.n);return `<div class="fres">Result: <b>${TN[a.res]}</b> <span>(lowest ingredient)</span>${f&&a.res<f.t?` &middot; <em>needs ${TN[f.t]} for R${f.rb}, upgrade after fusing</em>`:""}</div>`};
-const cpanel=n=>{const ex=(P().cp||{})[n]||[],o=own(n),lat=(R[n]||[]).filter(x=>x.rb>P().cur);return `<div class="cp"><div class="cph"><b>${n} copies</b><button type="button" class="cpd" data-cdone="1">Done</button></div><div class="cpl">${o>=0?`<span class="cpc t${o} l" title="Main copy, set on the tier bar">${AB[o]} &middot; main</span>`:'<span class="cpn">No copy yet</span>'}${ex.map((t,k)=>`<button type="button" class="cpc t${t} l" data-cx="${n}|${k}" title="Remove this copy">${AB[t]} &times;</button>`).join("")}</div><div class="cpa"><span>Add a copy:</span>${AB.map((a,t)=>`<button type="button" class="ca t${t} l" data-ca="${n}|${t}">${a}</button>`).join("")}</div>${lat.length?`<div class="cpn">Your best copy is kept for R${lat[0].rb}, so it is not used for fusion.</div>`:""}</div>`};
+const cpanel=n=>{const cs=copiesOf(n).sort((a,b)=>b-a),lat=(R[n]||[]).filter(x=>x.rb>P().cur);return `<div class="cp"><div class="cph"><b>${n} copies</b><button type="button" class="cpd" data-cdone="1">Done</button></div><div class="cpl">${cs.length?cs.map((t,k)=>`<button type="button" class="cpc t${t} l" data-cx="${n}|${k}" title="${k===0?"Best copy. ":""}Click to remove this copy">${k===0&&cs.length>1?"&#9733; ":""}${AB[t]} &times;</button>`).join(""):'<span class="cpn">No copy yet</span>'}</div><div class="cpa"><span>Add a copy:</span>${AB.map((a,t)=>`<button type="button" class="ca t${t} l" data-ca="${n}|${t}">${a}</button>`).join("")}</div>${(()=>{const u=fuses(n),need=u.reduce((x,y)=>x+y.c,0)+(lat.length?1:0);return need?`<div class="cpn">Needed: ${lat.length?"R"+lat[0].rb+" (you)":""}${u.map(x=>(lat.length||u[0]!==x?" &middot; ":"")+x.r.name+" R"+x.r.n+(x.c>1?" &times;"+x.c:"")).join("")} &middot; have ${copiesOf(n).length} of ${need}</div>`:""})()}</div>`};
 const cpo=r=>S.cadd&&r.ing.some(i=>i.n===S.cadd)?cpanel(S.cadd):"";
 const ready_=0;
 const warns=(r,i)=>{const cur=P().cur,fu=P().fused||{},w=[],l=(R[i.n]||[]).filter(x=>x.rb>cur),o=REC.filter(x=>x!==r&&x.n>cur&&!fu[x.name]&&x.ing.some(y=>y.n===i.n));if(!l.length&&!o.length)return w;const need=i.c+o.reduce((a,x)=>a+x.ing.find(y=>y.n===i.n).c,0)+(l.length?1:0),have=copiesOf(i.n).length;if(have>=need)return w;if(l.length)w.push("needed again at R"+[...new Set(l.map(x=>x.rb))].slice(0,4).join(", R"));if(o.length)w.push("also used in "+o.map(x=>x.name+" (R"+x.n+")").join(", "));w.push("you have "+have+" of "+need);return w};
 const ingp=r=>r.ing.map(i=>{const h=hv(r,i),full=h>=i.c,wn=warns(r,i).length,pk=(FA[r.name]&&FA[r.name].picks[i.n])||[];return `<button type="button" class="ing${full?" have":h?" part":""}${S.cadd===i.n?" sel":""}" data-fi="${r.name}|${i.n}" aria-pressed="${full}" title="Tap to manage your ${i.n} copies">${full?'<span class="ck">&#10003;</span>':`<i style="background:${RC[rar(i.n)]}"></i>`}${i.n}${i.c>1?`<b>${h&&!full?h+"/"+i.c:"&times;"+i.c}</b>`:""}${pk.length&&full?`<small class="pt">${pk.map(t=>AB[t]).join("&middot;")}</small>`:""}${wn?'<em class="wi" title="Needed elsewhere">!</em>':""}</button>`}).join("");
 const fzw=r=>r.ing.map(i=>{const w=warns(r,i);return w.length?`<div class="fw">&#9888; <b>${i.n}</b> ${w.join(" &middot; ")}</div>`:""}).join("");
 const rdyb=r=>ready(r)&&!(P().fused||{})[r.name]?'<span class="rdy2">&#10003; Ready to fuse</span>':"";
-const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}${rdyb(r)}</div>${fzw(r)}${fres(r)}${cpo(r)}`:""};
-function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span>${rdyb(r)}</div><div class="fi">${ingp(r)}</div>${fzw(r)}${fres(r)}${cpo(r)}${route(r.name,cur,"Needed:")}<button class="fzb${f?" on":""}" data-fz="${r.name}">${f?"&#10003; Fused":"Mark as fused"}</button></div>`}
+const rchip=r=>{const a=FA[r.name];if(!a||!a.ready||(P().fused||{})[r.name])return"";const f=(R[r.name]||[]).find(y=>y.rb>=r.n),low=f&&a.res<f.t;return`<span class="tchip t${a.res} l${low?" low":""}" title="Result: ${TN[a.res]}${low?" (needs "+TN[f.t]+", upgrade after fusing)":""}">${AB[a.res]}${low?" &#9660;":""}</span>`};
+const usedLater=(n,from)=>REC.some(r=>r.n>from&&!(P().fused||{})[r.name]&&r.ing.some(i=>i.n===n));
+const fuses=n=>REC.filter(r=>r.n>P().cur&&!(P().fused||{})[r.name]&&r.ing.some(i=>i.n===n)).map(r=>({r,c:r.ing.find(i=>i.n===n).c}));
+const fuseUse=n=>{const u=fuses(n);return u.length?`<div class="route fu2"><span>Fusion:</span>${u.map(x=>`<span class="fuc" title="Ingredient for ${x.r.name} at R${x.r.n}${x.c>1?" (x"+x.c+")":""}">&#9883; R${x.r.n}${x.c>1?" &times;"+x.c:""}</span>`).join("")}</div>`:""};
+const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}${rdyb(r)}${rchip(r)}</div>${cpo(r)}`:""};
+const fzs=n=>{const r=FUS[n];if(!r)return"";if((P().fused||{})[n])return`<button class="fzs on" data-fp="1">&#9883; Fused</button>`;const got=r.ing.reduce((a,i)=>a+hv(r,i),0),tot=r.ing.reduce((a,i)=>a+i.c,0),rd=ready(r);return`<button class="fzs${rd?" rdy":""}" data-fp="1" title="Open the fusion panel">&#9883; ${rd?"Ready":got+" / "+tot}</button>`};
+function frow(r,x){const rd=ready(r),got=r.ing.reduce((a,i)=>a+hv(r,i),0),tot=r.ing.reduce((a,i)=>a+i.c,0),a=FA[r.name],f=(R[r.name]||[]).find(y=>y.rb>=r.n),low=rd&&a&&f&&a.res<f.t;
+ return `<div class="fr${rd?" rdy":""}${x?" x":""}"><div class="frh"><button class="frt" data-fx="${r.name}" aria-expanded="${x}"><span class="frn">R${r.n}</span><b>${r.name}</b></button>${rd&&a?`<span class="tchip t${a.res} l${low?" low":""}" title="Result: ${TN[a.res]}${low?" (needs "+TN[f.t]+", upgrade after fusing)":""}">${AB[a.res]}${low?" &#9660;":""}</span>`:""}${rd?`<button class="fzb rd" data-fz="${r.name}">Fuse</button>`:`<span class="frs">${tot-got} missing</span>`}</div>`+
+ (x?`<div class="frb"><div class="fi">${ingp(r)}</div>${cpo(r)}</div>`:"")+`</div>`}
+function fpanel(nx,cur,ah){const fu=P().fused||{},open=REC.filter(r=>r.n>cur&&r.n<=cur+Math.max(ah,3)&&!fu[r.name]).sort((a,b)=>a.n-b.n),nr=open.filter(ready).length,isOpen=S.fpOpen!==false,ex=S.fx===undefined?(open[0]&&open[0].name):S.fx;
+ if(!isOpen)return `<aside class="fp shut" id="fpanel"><button class="fpt" data-fpt="1" title="Open the fusion panel" aria-label="Open the fusion panel" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="fpi">&#9883;</span><span class="fpb${nr?" ok":""}">${nr||open.length}</span></button></aside>`;
+ return `<aside class="fp" id="fpanel"><div class="fph"><b>&#9883; Fusion</b><button class="fpt" data-fpt="1" title="Collapse" aria-label="Collapse the fusion panel" aria-expanded="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`+
+ (open.length?open.map(r=>frow(r,r.name===ex)).join(""):`<div class="fnote">No fusions coming up.</div>`)+`</aside>`}
+function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span></div><div class="fi">${ingp(r)}</div>${cpo(r)}<div class="fact">${rchip(r)}<button class="fzb${f?" on":ready(r)?" rd":""}" data-fz="${r.name}">${f?"&#10003; Fused":ready(r)?"Fuse now":"Mark as fused"}</button></div></div>`}
 function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.filter(r=>!fu[r.name]),done=td.filter(r=>fu[r.name]),tot={};open.forEach(r=>r.ing.forEach(i=>tot[i.n]=(tot[i.n]||0)+i.c-hv(r,i)));const nr=open.filter(ready).length,tt=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  if(!td.length)return `<div class="empty">No fusion droids left on this path</div>`;
  return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(open.length?`<div class="okm${nr?"":" mute"}">${nr?"&#10003; "+nr+" of "+open.length+" ready to fuse":"Tap an ingredient when you have it to track what is ready"}</div>`:"")+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:open.length?`<div class="okm">&#10003; You have everything for the remaining fusions</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")}
@@ -762,6 +822,10 @@ let armT,PM=null;function arm(k){S.arm=k;clearTimeout(armT);armT=setTimeout(()=>
 function dd(id,items,sel,label,right){return `<div class="dd${right?" r":""}${S.open===id?" open":""}"><button class="ddb" data-dd="${id}"><span>${label}</span><span>&#9662;</span></button><div class="ddl">${items.map(i=>`<button class="ddi${i.v==sel?" sel":""}" data-pick="${id}" data-v="${i.v}">${i.l}</button>`).join("")}</div></div>`}
 function render(){
  FA=calcFuse();
+ {const k=document.getElementById("kt"),n=S.kt;if(n){k.innerHTML=`<div class="ktb">${KCL.map(c=>`<button class="kb k${c}${colOf(n)===c?" on":""}" data-kn="${n}" data-kc="${c}" aria-label="${CN[c]}" title="${CN[c]}"></button>`).join("")}</div><i class="ktc"></i>`;
+  const r=S.ktR;if(r){const z=S.scale||1,pw=k.getBoundingClientRect().width||330,ph=k.getBoundingClientRect().height||70,cx=r.x+r.w/2,L=Math.max(scrollX+8,Math.min(cx-pw/2,scrollX+innerWidth-pw-8)),above=r.y-scrollY>ph+20,T=above?r.y-ph-12:r.y+r.h+12;
+   k.style.left=L/z+"px";k.style.top=T/z+"px";k.style.setProperty("--ox",(cx-L)/z+"px");k.style.transformOrigin=((cx-L)/z)+"px "+(above?ph/z:0)+"px";k.classList.toggle("dn",above);k.classList.toggle("upc",!above)}}
+  k.classList.toggle("show",!!n);clearTimeout(window.KT);if(n)window.KT=setTimeout(()=>{S.kt=null;render()},12000)}
  const cur=P().cur,max=D.length,nx=D.find(r=>r.n===cur+1);
  document.getElementById("cc").checked=!S.chipsOff;document.getElementById("cm").style.display=S.chipsOff?"none":"";
  document.getElementById("cm").dataset.sel=S.cmode||"next";document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.cm===(S.cmode||"next")));
@@ -773,7 +837,7 @@ function render(){
   {const sw=document.querySelector("#lookBox .slide3");if(sw){requestAnimationFrame(()=>requestAnimationFrame(()=>{sw.dataset.sel=md}))}}PM=md;}
  if(!["orange","purple","blue","glass"].includes(S.theme))S.theme="purple";document.documentElement.dataset.theme=S.theme;document.body.style.zoom=S.scale||1;
  document.getElementById("sw").innerHTML=[["orange","#ff8a3d"],["purple","#b78bff"],["blue","#4da3ff"],["glass","linear-gradient(135deg,#fff,#9cc4ff 60%,#ffc2df)"]].map(([k,c])=>`<button class="sw${(S.theme||"purple")===k?" on":""}" data-theme="${k}" style="background:${c}" title="${k[0].toUpperCase()+k.slice(1)}"></button>`).join("");
- const sg=NAMES.filter(n=>!R[n].some(r=>r.rb>cur)&&!P().sold[n]);
+ const sg=NAMES.filter(n=>!R[n].some(r=>r.rb>cur)&&!usedLater(n,cur)&&!P().sold[n]);
  document.getElementById("sellBox").innerHTML=sg.length?`<div class="sh"><h2>Ready to sell (${sg.length})</h2><button class="sellall" data-sa="1">Sell all</button></div><div class="grid">${sg.map(n=>card(n)).join("")}</div>`:"";
  const jb=document.getElementById("jumpSell");jb.style.display=sg.length?"":"none";jb.innerHTML="&#8595; Sell ("+sg.length+")";
  const sl=NAMES.filter(n=>P().sold[n]&&!R[n].some(r=>r.rb>cur));
@@ -786,10 +850,11 @@ function render(){
  if(!nx)body=`<div class="nextc" id="nextRow"><div class="big">All rebirths complete!</div></div>${sup}`;
  else{
   const miss=nx.d.filter(d=>!met(d.name,d)).length,rdy=!miss;
-  const fut=d=>R[d.name].filter(r=>r.rb>nx.n),safe=nx.d.filter(d=>!fut(d).length).map(d=>d.name),sell=[safe.length?"<span style='color:#ff8a8a'>Safe to sell after rebirthing: "+safe.join(", ")+"</span>":""].filter(Boolean).join("<br>")||"Keep all of these for now.";
-  body=`<div class="nextc" id="nextRow"><div class="lbl">Next up</div><div class="big">Rebirth ${nx.n}</div><span class="chip">${nx.c} Credits</span></div>`+
-  nx.d.map(d=>{const ok=met(d.name,d),oo=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div>${fz(d.name)}<small>${ok?"":oo?"Pick the "+CN[d.k]+" Kyber colour":"Needs "+tlh(d)+(d.t>0?" &middot; "+chips(d.name,own(d.name),d.t).toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}</div><div class="hrt">${tiers(d.name)}${kpick(d.name)}</div></div>`}).join("")+
-  `<div class="note">${sell}</div><button class="go${rdy?" rdy":""}" data-go="1" ${rdy?"":"disabled"}>${rdy?"Rebirth now \u2192":"Need "+miss+" more droid"+(miss>1?"s":"")}</button>`;
+  const fut=d=>R[d.name].filter(r=>r.rb>nx.n),safe=nx.d.filter(d=>!fut(d).length&&!usedLater(d.name,nx.n)).map(d=>d.name),sell=[safe.length?"<span style='color:#ff8a8a'>Safe to sell after rebirthing: "+safe.join(", ")+"</span>":""].filter(Boolean).join("<br>")||"Keep all of these for now.";
+  const ahd=Math.min(S.ahead||3,5),hasF=nx.d.some(d=>FUS[d.name]);
+  body=`<div class="nextc" id="nextRow"><div class="lbl">Next up</div><div class="big">Rebirth ${nx.n}</div><span class="chip">${nx.c} Credits</span></div>`+(hasF?`<div class="hsplit${S.fpOpen===false?" fcol":""}"><div class="hl">`:"")+
+  nx.d.map(d=>{const ok=met(d.name,d),oo=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div>${hasF?fzs(d.name):fz(d.name)}<small>${ok?"":oo?"Pick the "+CN[d.k]+" Kyber colour":"Needs "+tlh(d)+(d.t>0?" &middot; "+chips(d.name,own(d.name),d.t).toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}${fuseUse(d.name)}</div><div class="hrt">${tiers(d.name)}${kpick(d.name)}</div></div>`}).join("")+
+  `<div class="note">${sell}</div><button class="go${rdy?" rdy":""}" data-go="1" ${rdy?"":"disabled"}>${rdy?"Rebirth now \u2192":"Need "+miss+" more droid"+(miss>1?"s":"")}</button>`+(hasF?`</div>${fpanel(nx,cur,ahd)}</div>`:"");
  }
  document.getElementById("hero").innerHTML=step+body;{const nr=document.getElementById("nextRow");if(nr)document.getElementById("hero").firstElementChild.insertBefore(nr,document.getElementById("jumpCol"))}if(sup&&nx)document.getElementById("jumpCol").insertAdjacentHTML("beforeend",sup);
  document.querySelectorAll(".tabs>button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tab));
@@ -807,6 +872,7 @@ function render(){
 document.addEventListener("click",e=>{
  if(e.target.id==="modal"){closeModal();return}
  if(S.open&&!e.target.closest(".dd")){S.open=null;render()}
+ if(S.kt&&!e.target.closest("#kt")){S.kt=null;if(!e.target.closest("button"))render()}
  const b=e.target.closest("button");if(!b||b.disabled)return;
  const d=b.dataset;if(!d.sup&&!d.sa&&b.id!=="reset"&&!d.dd)S.arm=null;if(!d.dd&&!d.pick)S.open=null;
  if(d.dd){S.open=S.open===d.dd?null:d.dd;render();return}
@@ -818,21 +884,25 @@ document.addEventListener("click",e=>{
  else if(d.jsell){const el=document.getElementById("sellBox");if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});return}
  else if(d.tip){hideTip();return}
  else if(d.qx){const qi=document.getElementById("q");qi.value="";qi.focus()}
- else if(d.sa){NAMES.filter(n=>!R[n].some(r=>r.rb>P().cur)&&!P().sold[n]).forEach(n=>{P().sold[n]=true})}
+ else if(d.sa){NAMES.filter(n=>!R[n].some(r=>r.rb>P().cur)&&!usedLater(n,P().cur)&&!P().sold[n]).forEach(n=>{P().sold[n]=true})}
  else if(d.lm)S.lmode=d.lm;
  else if(d.cm)S.cmode=d.cm;
  else if(d.lk)S.look=S.look===false;
  else if(d.theme)S.theme=d.theme;
  else if(d.scale)S.scale=Math.min(1.5,Math.max(.8,Math.round(((S.scale||1)+.1*+d.scale)*10)/10));
- else if(d.kc){const n=d.kn;P().col=P().col||{};if(colOf(n)===d.kc)delete P().col[n];else{P().col[n]=d.kc;P().own[n]=Math.max(own(n),7)}}
+ else if(d.kc){const n=d.kn;P().col=P().col||{};if(colOf(n)===d.kc)delete P().col[n];else{P().col[n]=d.kc;P().own[n]=Math.max(own(n),7)}S.kt=null}
+ else if(d.fpt)S.fpOpen=S.fpOpen===false
+ else if(d.fx){const cur=P().cur,fu=P().fused||{},o=REC.filter(r=>r.n>cur&&!fu[r.name]).sort((a,b)=>a.n-b.n),ex=S.fx===undefined?(o[0]&&o[0].name):S.fx;S.fx=ex===d.fx?null:d.fx}
+ else if(d.fp){S.fpOpen=true;setTimeout(()=>{const e=document.getElementById("fpanel");if(e)e.scrollIntoView({behavior:"smooth",block:"nearest"})},60)}
  else if(d.fi){const g=d.fi.split("|")[1];S.cadd=S.cadd===g?null:g}
  else if(d.cdone)S.cadd=null
  else if(d.ca){const[g,t]=d.ca.split("|");addCopy(g,+t)}
- else if(d.cx){const[g,k]=d.cx.split("|");(P().cp[g]||[]).splice(+k,1)}
+ else if(d.cx){const[g,k]=d.cx.split("|"),a=copiesOf(g).sort((x,y)=>y-x);a.splice(+k,1);setCopies(g,a)}
  else if(d.fz){const nm=d.fz;P().fused=P().fused||{};P().fc=P().fc||{};
-  if(!P().fused[nm]){const a=FA[nm],pv=own(nm);P().fused[nm]=true;if(a&&a.ready){const used=[];Object.entries(a.picks).forEach(([g,ts])=>ts.forEach(t=>{consume(g,t);used.push([g,t])}));if(a.res>pv)P().own[nm]=a.res;P().fc[nm]={used,prev:pv}}}
-  else{P().fused[nm]=false;const f=P().fc[nm];if(f){f.used.forEach(([g,t])=>addCopy(g,t));if(f.prev<0)delete P().own[nm];else P().own[nm]=f.prev;delete P().fc[nm]}}}
- else if(d.t!==undefined){const n=d.n,t=+d.t;P().own[n]=own(n)===t?t-1:t;if(own(n)<7&&P().col)delete P().col[n]}
+  if(!P().fused[nm]){const a=FA[nm],pv=own(nm);P().fused[nm]=true;if(a&&a.ready){const used=[];Object.entries(a.picks).forEach(([g,ts])=>ts.forEach(t=>{consume(g,t);used.push([g,t])}));addCopy(nm,a.res);P().fc[nm]={used,res:a.res}}}
+  else{P().fused[nm]=false;const f=P().fc[nm];if(f){f.used.forEach(([g,t])=>addCopy(g,t));if(f.res!==undefined)consume(nm,f.res);else if(f.prev<0)delete P().own[nm];else P().own[nm]=f.prev;delete P().fc[nm]}}}
+ else if(d.t!==undefined){const n=d.n,t=+d.t;const kr=()=>{const r=b.getBoundingClientRect();S.ktR={x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};if(t===7&&own(n)===7&&hasK(n)){S.kt=n;kr()}else{P().own[n]=own(n)===t?t-1:t;if(own(n)<7&&P().col)delete P().col[n];if(own(n)===7&&hasK(n)&&!colOf(n)){S.kt=n;kr()}}}
+ else if(d.ktx)S.kt=null
  else if(d.go){P().cur++;window.scrollTo({top:0,behavior:"smooth"})}
  else if(d.s)P().cur+=+d.s;
  else if(d.v)S.tab=d.v;
@@ -860,7 +930,7 @@ function openModal(){const m=document.getElementById("modal"),n=PATHS.find(p=>p.
 function closeModal(){document.getElementById("modal").classList.remove("show");try{if(lastF)lastF.focus()}catch(e){}}
 document.addEventListener("keydown",e=>{const m=document.getElementById("modal");if(!m.classList.contains("show"))return;if(e.key==="Escape"){closeModal()}else if(e.key==="Tab"){const bs=[...m.querySelectorAll("button")],i=bs.indexOf(document.activeElement);e.preventDefault();bs[(i+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}});
 window.addEventListener("scroll",()=>document.getElementById("toTop").classList.toggle("show",window.scrollY>500),{passive:true});
-S.arm=null;S.open=null;S.cadd=null;S.rar=S.rar||{};load();render();
+S.arm=null;S.open=null;S.cadd=null;S.kt=null;S.rar=S.rar||{};load();render();
 (function(){const t=document.querySelector(".lgt"),k=document.querySelector(".lgk");if(!t||!k)return;const f=()=>{if(t.offsetWidth){k.style.width=t.offsetWidth+"px";k.style.height=t.offsetHeight+"px"}};f();addEventListener("resize",f);try{document.fonts.ready.then(f);document.fonts.addEventListener("loadingdone",f)}catch(e){}})();
 </script>
 </body>
