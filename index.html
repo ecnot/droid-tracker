@@ -831,8 +831,9 @@ function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.f
  return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(open.length?`<div class="okm${nr?"":" mute"}">${nr?"&#10003; "+nr+" of "+open.length+" ready to fuse":"Tap an ingredient when you have it to track what is ready"}</div>`:"")+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:open.length?`<div class="okm">&#10003; You have everything for the remaining fusions</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")}
 let armT,PM=null;function arm(k){S.arm=k;clearTimeout(armT);armT=setTimeout(()=>{if(S.arm===k){S.arm=null;render()}},10000);render()}
 function dd(id,items,sel,label,right){return `<div class="dd${right?" r":""}${S.open===id?" open":""}"><button class="ddb" data-dd="${id}"><span>${label}</span><span>&#9662;</span></button><div class="ddl">${items.map(i=>`<button class="ddi${i.v==sel?" sel":""}" data-pick="${id}" data-v="${i.v}">${i.l}</button>`).join("")}</div></div>`}
+function syncFused(){const p=P();p.fused=p.fused||{};p.fc=p.fc||{};let ch=0;REC.forEach(r=>{const o=own(r.name),f=p.fc[r.name];if(o>=0&&!p.fused[r.name]){p.fused[r.name]=true;p.fc[r.name]={used:[],auto:true};ch=1}else if(o<0&&p.fused[r.name]&&f&&f.auto){p.fused[r.name]=false;delete p.fc[r.name];ch=1}});if(ch)save()}
 function render(){
- FA=calcFuse();
+ syncFused();FA=calcFuse();
  {const k=document.getElementById("kt"),n=S.kt;if(n){k.innerHTML=`<div class="ktb">${KCL.map(c=>`<button class="kb k${c}${colOf(n)===c?" on":""}" data-kn="${n}" data-kc="${c}" aria-label="${CN[c]}" title="${CN[c]}"></button>`).join("")}</div><i class="ktc"></i>`;
   const r=S.ktR;if(r){const z=S.scale||1,pw=k.getBoundingClientRect().width||330,ph=k.getBoundingClientRect().height||70,cx=r.x+r.w/2,L=Math.max(scrollX+8,Math.min(cx-pw/2,scrollX+innerWidth-pw-8)),above=r.y-scrollY>ph+20,T=above?r.y-ph-12:r.y+r.h+12;
    k.style.left=L/z+"px";k.style.top=T/z+"px";k.style.setProperty("--ox",(cx-L)/z+"px");k.style.transformOrigin=((cx-L)/z)+"px "+(above?ph/z:0)+"px";k.classList.toggle("dn",above);k.classList.toggle("upc",!above)}}
@@ -913,6 +914,7 @@ document.addEventListener("click",e=>{
  else if(d.cx){const[g,k]=d.cx.split("|"),a=copiesOf(g).sort((x,y)=>y-x);a.splice(+k,1);setCopies(g,a)}
  else if(d.fz){const nm=d.fz;P().fused=P().fused||{};P().fc=P().fc||{};
   if(!P().fused[nm]){const a=FA[nm],pv=own(nm);P().fused[nm]=true;if(a&&a.ready){const used=[];Object.entries(a.picks).forEach(([g,ts])=>ts.forEach(t=>{consume(g,t);used.push([g,t])}));addCopy(nm,a.res);P().fc[nm]={used,res:a.res}}}
+  else if(P().fc[nm]&&P().fc[nm].auto){return}
   else{P().fused[nm]=false;const f=P().fc[nm];if(f){f.used.forEach(([g,t])=>addCopy(g,t));if(f.res!==undefined)consume(nm,f.res);else if(f.prev<0)delete P().own[nm];else P().own[nm]=f.prev;delete P().fc[nm]}}}
  else if(d.t!==undefined){const n=d.n,t=+d.t;const kr=()=>{const r=b.getBoundingClientRect();S.ktR={x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};if(t===7&&own(n)===7&&hasK(n)){S.kt=n;kr()}else{P().own[n]=own(n)===t?t-1:t;if(own(n)<7&&P().col)delete P().col[n];if(own(n)===7&&hasK(n)&&!colOf(n)){S.kt=n;kr()}}}
  else if(d.ktx)S.kt=null
