@@ -788,7 +788,10 @@ const rar=n=>S.rar[n]||RAR[n]||"R",known=n=>!!(S.rar[n]||RAR[n]);
 const chips=(n,o,t)=>{let c=0;for(let i=Math.max(o,0)+1;i<=t;i++)c+=CC[rar(n)][i-1];return c};
 const rbadge=n=>`<span class="rar" style="color:${RC[rar(n)]};border-color:${RC[rar(n)]}">${RK[rar(n)]}</span>`;
 const route=(n,from,lab,hl)=>{const l=R[n].filter(r=>r.rb>from),g=[];l.forEach(r=>{const p=g[g.length-1];if(p&&p.t===r.t&&p.k===r.k)p.rbs.push(r.rb);else g.push({t:r.t,k:r.k,rbs:[r.rb]})});return l.length?`<div class="route"><span>${lab}</span>${g.map(r=>`<span class="rc t${r.t}${r.k?" k"+r.k:""} l${met(n,r)?" got":""}${r.rbs.includes(hl)?" hl":""}" title="${tl(r)}">${kd(r.k)}R${r.rbs.join(" &middot; R")}</span>`).join("")}</div>`:""};
-const gc=(n,o,t)=>{const c=!S.chipsOff&&t>0&&t>o?chips(n,o,t):0;if(!c)return"";const bd=[];for(let i=Math.max(o,0)+1;i<=t;i++)bd.push(TN[i]+" "+CC[rar(n)][i-1].toLocaleString());return`<span class="gc" title="${bd.join(" + ")}">+ ${c.toLocaleString()} for ${TN[t]}</span>`};
+const costFor=(n,t)=>{const o=own(n);let r=o>=0?{c:chips(n,o,t),src:n,from:o,via:null}:null;
+ for(const f of REC){if(!f.ing.some(i=>i.n===n)||own(f.name)<0)continue;const fo=own(f.name),c=chips(f.name,fo,t);if(!r||c<r.c)r={c,src:f.name,from:fo,via:f.name}}
+ return r||{c:chips(n,o,t),src:n,from:o,via:null}};
+const gc=(n,o,t)=>{const k=costFor(n,t),c=!S.chipsOff&&t>0&&t>eff(n)?k.c:0;if(!c)return"";const bd=[];for(let i=Math.max(k.from,0)+1;i<=t;i++)bd.push(TN[i]+" "+CC[rar(k.src)][i-1].toLocaleString());return`<span class="gc" title="${k.via?"Upgrade "+k.via+" instead: ":""}${bd.join(" + ")}">+ ${c.toLocaleString()} for ${TN[t]}${k.via?" via "+k.via:""}</span>`};
 let FA={};
 const copiesOf=n=>{const a=[];if(own(n)>=0)a.push(own(n));return a.concat((P().cp||{})[n]||[])};
 function calcFuse(){const cur=P().cur,fu=P().fused||{},pool={},out={};
@@ -861,7 +864,7 @@ function render(){
   const fut=d=>R[d.name].filter(r=>r.rb>nx.n),safe=nx.d.filter(d=>!fut(d).length&&!usedLater(d.name,nx.n)).map(d=>d.name),sell=[safe.length?"<span style='color:#ff8a8a'>Safe to sell after rebirthing: "+safe.join(", ")+"</span>":""].filter(Boolean).join("<br>")||"Keep all of these for now.";
   const ahd=Math.min(S.ahead||3,5),hasF=nx.d.some(d=>FUS[d.name]);
   body=`<div class="nextc" id="nextRow"><div class="lbl">Next up</div><div class="big">Rebirth ${nx.n}</div><span class="chip">${nx.c} Credits</span></div>`+(hasF?`<div class="hsplit${S.fpOpen===false?" fcol":""}"><div class="hl">`:"")+
-  nx.d.map(d=>{const ok=met(d.name,d),oo=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div>${hasF?fzs(d.name):fz(d.name)}<small>${ok?vl(d.name,d).trim():oo?"Pick the "+CN[d.k]+" Kyber colour":"Needs "+tlh(d)+(d.t>0?" &middot; "+chips(d.name,eff(d.name),d.t).toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}${fuseUse(d.name)}</div><div class="hrt">${tiers(d.name)}${kpick(d.name)}</div></div>`}).join("")+
+  nx.d.map(d=>{const ok=met(d.name,d),oo=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div>${hasF?fzs(d.name):fz(d.name)}<small>${ok?vl(d.name,d).trim():oo?"Pick the "+CN[d.k]+" Kyber colour":"Needs "+tlh(d)+(d.t>0?" &middot; "+costFor(d.name,d.t).c.toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}${fuseUse(d.name)}</div><div class="hrt">${tiers(d.name)}${kpick(d.name)}</div></div>`}).join("")+
   `<div class="note">${sell}</div><button class="go${rdy?" rdy":""}" data-go="1" ${rdy?"":"disabled"}>${rdy?"Rebirth now \u2192":"Need "+miss+" more droid"+(miss>1?"s":"")}</button>`+(hasF?`</div>${fpanel(nx,cur,ahd)}</div>`:"");
  }
  document.getElementById("hero").innerHTML=step+body;{const nr=document.getElementById("nextRow");if(nr)document.getElementById("hero").firstElementChild.insertBefore(nr,document.getElementById("jumpCol"))}if(sup&&nx)document.getElementById("jumpCol").insertAdjacentHTML("beforeend",sup);
