@@ -377,6 +377,8 @@ button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
 .fact{display:flex;align-items:center;gap:10px}
 :root[data-theme="glass"] .fuc{background:rgba(140,100,255,.16);color:#5a2fc2;border-color:rgba(140,100,255,.45)}
 .cbs{margin-left:auto;display:flex;align-items:center;gap:6px}.hidn{color:var(--mut);font-size:13px;margin:14px 2px}.hidn button{border:0;background:none;color:var(--acc2);font-weight:700;text-decoration:underline;padding:0 2px}
+.via{color:#5fd38d;font-size:11px;font-weight:700;margin-left:6px}:root[data-theme="glass"] .via{color:#16743a}
+.hr small .via{margin-left:0;font-size:12px}
 </style>
 </head>
 <body>
@@ -761,7 +763,10 @@ try{for(const id in S.p){const p=S.p[id];for(const k of ["own","sold"])if(p&&p[k
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=()=>S.p[S.path],own=n=>P().own[n]??-1;
 const CN={G:"Green",B:"Blue",P:"Purple",Y:"Yellow"},KCL=["G","B","P","Y"],colOf=n=>(P().col||{})[n]||"";
-const met=(n,r)=>own(n)>=r.t&&(!r.k||colOf(n)===r.k);
+const ownMet=(n,r)=>own(n)>=r.t&&(!r.k||colOf(n)===r.k);
+const viaOf=(n,r)=>{if(ownMet(n,r))return null;const f=REC.find(x=>x.ing.some(i=>i.n===n)&&ownMet(x.name,r));return f?f.name:null};
+const met=(n,r)=>ownMet(n,r)||!!viaOf(n,r);
+const vl=(n,r)=>{const v=viaOf(n,r);return v?` <span class="via">via ${v}</span>`:""};
 const tl=r=>TN[r.t]+(r.k?" "+CN[r.k]:"");
 const kd=k=>k?`<i class="kd k${k}"></i>`:"";
 const tlh=r=>kd(r.k)+tl(r);
@@ -771,7 +776,7 @@ const tiers=n=>`<div class="tiers">${AB.map((a,i)=>`<button class="t${i}${i<=own
 function card(n,ctx){
  const cur=P().cur,o=own(n),rs=R[n].filter(r=>r.rb>cur),unmet=rs.find(r=>!met(n,r)),all=rs.map(r=>"R"+r.rb+" "+AB[r.t]).join(" &rarr; "),up=unmet&&rs.find(r=>r.t>unmet.t),mx=rs.length?Math.max(...rs.map(r=>r.t)):0,last=S.cmode==="last";
  const sold=P().sold[n]&&!rs.length;if(sold)return"";const fk=!rs.length&&usedLater(n,cur);
- const cq=ctx&&R[n].find(r=>r.rb===ctx),hl=cq?cq.rb:unmet?unmet.rb:0,done=cq?met(n,cq):rs.length&&!unmet,g=cq?(met(n,cq)?`<div class="goal ok"><span>&#10003; ${tlh(cq)}</span></div>`:`<div class="goal"><span>${ctx===cur+1?"&#9889;":"&#128274;"} ${tlh(cq)} for R${ctx}</span>${gc(n,o,last?mx:cq.t)}</div>`):fk?`<div class="goal"><span>&#9883; Keep it for a fusion</span></div>`:!rs.length?`<div class="goal sl"><span class="badge">SELL</span><span>No longer needed</span><button class="soldbtn" data-sold="${n}">Sold</button></div>`:!unmet?`<div class="goal ok"><span>&#10003; ${tlh(rs[rs.length-1])} for R${rs.filter(r=>r.t===rs[rs.length-1].t&&r.k===rs[rs.length-1].k).map(r=>r.rb).join(", R")}</span></div>`:`<div class="goal"><span>${unmet.rb===cur+1?"&#9889;":"&#128274;"} ${tlh(unmet)} for R${unmet.rb}</span>${gc(n,o,last?mx:unmet.t)}</div>`;
+ const cq=ctx&&R[n].find(r=>r.rb===ctx),hl=cq?cq.rb:unmet?unmet.rb:0,done=cq?met(n,cq):rs.length&&!unmet,g=cq?(met(n,cq)?`<div class="goal ok"><span>&#10003; ${tlh(cq)}${vl(n,cq)}</span></div>`:`<div class="goal"><span>${ctx===cur+1?"&#9889;":"&#128274;"} ${tlh(cq)} for R${ctx}</span>${gc(n,o,last?mx:cq.t)}</div>`):fk?`<div class="goal"><span>&#9883; Keep it for a fusion</span></div>`:!rs.length?`<div class="goal sl"><span class="badge">SELL</span><span>No longer needed</span><button class="soldbtn" data-sold="${n}">Sold</button></div>`:!unmet?`<div class="goal ok"><span>&#10003; ${tlh(rs[rs.length-1])} for R${rs.filter(r=>r.t===rs[rs.length-1].t&&r.k===rs[rs.length-1].k).map(r=>r.rb).join(", R")}${vl(n,rs[rs.length-1])}</span></div>`:`<div class="goal"><span>${unmet.rb===cur+1?"&#9889;":"&#128274;"} ${tlh(unmet)} for R${unmet.rb}</span>${gc(n,o,last?mx:unmet.t)}</div>`;
  return `<div class="c${!rs.length&&!fk?" fin":""}${sold?" soldc":""}${done?" okc":""}"><div class="nm"><span class="nt">${n}</span>${rbadge(n)}</div>${fz(n)}${g}${rs.length?route(n,cur,"Needed:",hl):""}${fuseUse(n)}<div class="sp"></div>${tiers(n)}${kpick(n)}</div>`;
 }
 const KN={C:"GONK,MOUSE,IMPERIAL PROBE,R8,CB,DRK-1 PROBE,PIT,ID10,R3,R5,B1 BATTLE",R:"2BB,A-LT,ARG,B1 SECURITY,BAL-CORE,BDX EXPLORER,B-U4D,HOV-R,EG-58,R4,R9,NAV-EX,ROLL-R,VECT-ARM,SENATE HOVERCAM",E:"AMP WALKER,B1 HEAVY,BB,GROUNDMECH,HAUL-R,LO,SEN-TRI,OPTI-POD,ORB-WALKER,R6,R2,STRIKE-ORB,GUNRUNNER,B2 HEAVY,B2 SUPER,TRAK-R,UTIL-TEC,LNG-SHOT,EGL,KT,MPH,ARM-CORE,BI-BIT,STRD-3,OPT-AR,N-UL,SCRP-R,LOM",L:"B2-RP,BB9,CYCLO-GRAV,OPTI-STRK,MECHA-DROID,MONO-WLKR,PROTO-ROLLER,R7,J09-4MN,PLNK,HV-EE,FUS-3,RO-TOR,PZ,ORB-XL,QIK-BIT,TOR-Q",M:"CYCLENS,DRFT-R,IG,KX,LOADLIFTER,RIC-1200,TRI-TEK,MO-TRAK,RIC,SNOW MOUSE,LEP,ECG,TDA,SKM-MR,SRV-O,AXI-POD,RIV-3T,MO-TRO,LOW-MO,X-ONK,KL-NK,AX-L,LUG-G"},RAR={},RK={C:"Common",R:"Rare",E:"Epic",L:"Legendary",M:"Mythic"},RC={C:"#9aa4b2",R:"#4aa3ff",E:"#b57bff",L:"#ff9f3d",M:"#ff5fa0"};
@@ -785,7 +790,7 @@ const gc=(n,o,t)=>{const c=!S.chipsOff&&t>0&&t>o?chips(n,o,t):0;if(!c)return"";c
 let FA={};
 const copiesOf=n=>{const a=[];if(own(n)>=0)a.push(own(n));return a.concat((P().cp||{})[n]||[])};
 function calcFuse(){const cur=P().cur,fu=P().fused||{},pool={},out={};
- const get=n=>pool[n]||(pool[n]=(()=>{const a=copiesOf(n).sort((x,y)=>x-y);if(R[n]&&R[n].some(x=>x.rb>cur)&&a.length)a.pop();return a})());
+ const get=n=>pool[n]||(pool[n]=(()=>{const a=copiesOf(n).sort((x,y)=>x-y);if(R[n]&&R[n].some(x=>x.rb>cur&&!viaOf(n,x))&&a.length)a.pop();return a})());
  REC.filter(r=>r.n>cur&&!fu[r.name]).sort((a,b)=>a.n-b.n).forEach(r=>{const f=(R[r.name]||[]).find(x=>x.rb>=r.n),tt=f?f.t:0,picks={};let ok=true,mn=9;
   r.ing.forEach(i=>{const p=get(i.n),got=[];for(let k=0;k<i.c;k++){let ix=p.findIndex(t=>t>=tt);if(ix<0)ix=p.length-1;if(ix<0)break;got.push(p.splice(ix,1)[0])}picks[i.n]=got;if(got.length<i.c)ok=false;got.forEach(t=>{mn=Math.min(mn,t)})});
   out[r.name]={picks,ready:ok,res:ok?mn:null,tt}});
@@ -831,7 +836,7 @@ function render(){
  document.getElementById("cc").checked=!S.chipsOff;document.getElementById("cm").style.display=S.chipsOff?"none":"";
  document.getElementById("cm").dataset.sel=S.cmode||"next";document.querySelectorAll("#cm button").forEach(b=>b.classList.toggle("on",b.dataset.cm===(S.cmode||"next")));
  {const on=S.look!==false,ah=Math.min(S.ahead||3,5),seen={},list=[],AHL=[1,2,3,4,5].map(n=>({v:n,l:"Next "+n+(n===1?" rebirth":" rebirths")})),AL="Next "+ah+(ah===1?" rebirth":" rebirths"),md=S.lmode||"miss";
-  D.filter(r=>r.n>cur&&r.n<=cur+ah).forEach(r=>r.d.forEach(d=>{const o=own(d.name),m=o<0,w=o>=0&&!met(d.name,d);if(!seen[d.name]&&((md==="miss"&&m)||(md==="wrong"&&w)||(md==="both"&&(m||w)))){seen[d.name]=1;list.push({n:d.name,rb:r.n,t:d.t,k:d.k,o})}}));
+  D.filter(r=>r.n>cur&&r.n<=cur+ah).forEach(r=>r.d.forEach(d=>{const o=own(d.name),m=o<0&&!met(d.name,d),w=o>=0&&!met(d.name,d);if(!seen[d.name]&&((md==="miss"&&m)||(md==="wrong"&&w)||(md==="both"&&(m||w)))){seen[d.name]=1;list.push({n:d.name,rb:r.n,t:d.t,k:d.k,o})}}));
   
   const MS={miss:"Missing",wrong:"Rarity",both:"Both"},NM={miss:"Nothing missing",wrong:"No droids need a rarity upgrade",both:"You're all set"};
   document.getElementById("lookBox").innerHTML=`<div class="look${on?"":" off"}"><div class="lt"><b>&#10145;&#65039; Coming up</b><div class="lr">${on?`<div class="seg2 slide3" data-sel="${PM||md}">${Object.keys(MS).map(k=>`<button class="${k===md?"on":""}" data-lm="${k}">${MS[k]}</button>`).join("")}</div>${dd("ahead",AHL,ah,AL,true)}`:""}<button class="tg${on?" on":""}" data-lk="1" role="switch" aria-checked="${on}" title="Turn Coming up ${on?"off":"on"}"><i></i></button></div></div>${on?(list.length?`<div class="pills">${list.map(x=>`<span class="pill">${x.n}<span class="lk">R${x.rb} &middot; ${tlh(x)}</span>${x.o>=0?`<span class="lk2">have ${TN[x.o]}${x.o===7&&colOf(x.n)?" "+CN[colOf(x.n)]:""}</span>`:""}</span>`).join("")}</div>`:`<div class="okm">&#10003; ${NM[md]} in the next ${ah} rebirth${ah===1?"":"s"}</div>`):""}</div>`;
@@ -854,7 +859,7 @@ function render(){
   const fut=d=>R[d.name].filter(r=>r.rb>nx.n),safe=nx.d.filter(d=>!fut(d).length&&!usedLater(d.name,nx.n)).map(d=>d.name),sell=[safe.length?"<span style='color:#ff8a8a'>Safe to sell after rebirthing: "+safe.join(", ")+"</span>":""].filter(Boolean).join("<br>")||"Keep all of these for now.";
   const ahd=Math.min(S.ahead||3,5),hasF=nx.d.some(d=>FUS[d.name]);
   body=`<div class="nextc" id="nextRow"><div class="lbl">Next up</div><div class="big">Rebirth ${nx.n}</div><span class="chip">${nx.c} Credits</span></div>`+(hasF?`<div class="hsplit${S.fpOpen===false?" fcol":""}"><div class="hl">`:"")+
-  nx.d.map(d=>{const ok=met(d.name,d),oo=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div>${hasF?fzs(d.name):fz(d.name)}<small>${ok?"":oo?"Pick the "+CN[d.k]+" Kyber colour":"Needs "+tlh(d)+(d.t>0?" &middot; "+chips(d.name,own(d.name),d.t).toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}${fuseUse(d.name)}</div><div class="hrt">${tiers(d.name)}${kpick(d.name)}</div></div>`}).join("")+
+  nx.d.map(d=>{const ok=met(d.name,d),oo=own(d.name)>=d.t;return `<div class="hr${ok?" ok":""}"><div><div class="nmrow"><b>${d.name}</b>${rbadge(d.name)}</div>${hasF?fzs(d.name):fz(d.name)}<small>${ok?vl(d.name,d).trim():oo?"Pick the "+CN[d.k]+" Kyber colour":"Needs "+tlh(d)+(d.t>0?" &middot; "+chips(d.name,own(d.name),d.t).toLocaleString()+" chips":"")}</small>${route(d.name,nx.n,"Later:")}${fuseUse(d.name)}</div><div class="hrt">${tiers(d.name)}${kpick(d.name)}</div></div>`}).join("")+
   `<div class="note">${sell}</div><button class="go${rdy?" rdy":""}" data-go="1" ${rdy?"":"disabled"}>${rdy?"Rebirth now \u2192":"Need "+miss+" more droid"+(miss>1?"s":"")}</button>`+(hasF?`</div>${fpanel(nx,cur,ahd)}</div>`:"");
  }
  document.getElementById("hero").innerHTML=step+body;{const nr=document.getElementById("nextRow");if(nr)document.getElementById("hero").firstElementChild.insertBefore(nr,document.getElementById("jumpCol"))}if(sup&&nx)document.getElementById("jumpCol").insertAdjacentHTML("beforeend",sup);
