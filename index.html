@@ -380,6 +380,8 @@ button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
 .via{color:#5fd38d;font-size:11px;font-weight:700;margin-left:6px}:root[data-theme="glass"] .via{color:#16743a}
 .hr small .via{margin-left:0;font-size:12px}
 .tiers button.inh{opacity:.55}.tiers button.inh:hover{opacity:1}
+.xsel{margin-top:14px;background:var(--card,var(--pan));color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;max-width:100%}
+.fc.xf .fh{display:flex;justify-content:space-between;align-items:center}.fc.xf .tiers{margin-top:10px}.xr{padding:2px 9px;font-size:18px;line-height:1}
 </style>
 </head>
 <body>
@@ -755,7 +757,7 @@ function load(){
  D.forEach(r=>{r.d.forEach(d=>{(R[d.name]=R[d.name]||[]).push({rb:r.n,t:d.t,k:d.k});if(r.all)(SELL[d.name]=SELL[d.name]||[]).push(r.n)});r.s.forEach(n=>(SELL[n]=SELL[n]||[]).push(r.n))});
  NAMES=Object.keys(R).sort((a,b)=>a.localeCompare(b));
  REC=(p.rec||"").split("\n").filter(Boolean).map(l=>{const[n,name,ing,pct]=l.split("|"),m={};ing.split(" + ").forEach(x=>m[x]=(m[x]||0)+1);return{n:+n,name,ing:Object.entries(m).map(([a,c])=>({n:a,c})),pct:+pct}});FUS={};REC.forEach(r=>FUS[r.name]=r);
- S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};S.p[p.id].col=S.p[p.id].col||{};S.p[p.id].fused=S.p[p.id].fused||{};S.p[p.id].fh=S.p[p.id].fh||{};S.p[p.id].cp=S.p[p.id].cp||{};S.p[p.id].fc=S.p[p.id].fc||{};
+ S.p[p.id]=S.p[p.id]||{cur:0,own:{},sold:{}};S.p[p.id].sold=S.p[p.id].sold||{};S.p[p.id].col=S.p[p.id].col||{};S.p[p.id].fused=S.p[p.id].fused||{};S.p[p.id].fh=S.p[p.id].fh||{};S.p[p.id].cp=S.p[p.id].cp||{};S.p[p.id].fc=S.p[p.id].fc||{};S.p[p.id].xf=S.p[p.id].xf||{};
 }
 const KEY="droidTrackerV3";let S={path:"sr",p:{},tab:"up",more:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
@@ -764,17 +766,19 @@ try{for(const id in S.p){const p=S.p[id];for(const k of ["own","sold"])if(p&&p[k
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=()=>S.p[S.path],own=n=>P().own[n]??-1;
 const CN={G:"Green",B:"Blue",P:"Purple",Y:"Yellow"},KCL=["G","B","P","Y"],colOf=n=>(P().col||{})[n]||"";
-const ownMet=(n,r)=>own(n)>=r.t&&(!r.k||colOf(n)===r.k);
-const viaOf=(n,r)=>{if(ownMet(n,r))return null;const f=REC.find(x=>x.ing.some(i=>i.n===n)&&ownMet(x.name,r));return f?f.name:null};
+const COLR={G:0,B:1,P:2,Y:3};
+const colOk=(c,k)=>!k||(c in COLR&&COLR[c]>=COLR[k]);
+const ownMet=(n,r)=>own(n)>=r.t&&colOk(colOf(n),r.k);
+const viaOf=(n,r)=>{if(ownMet(n,r))return null;const f=FREC().find(x=>x.ing.some(i=>i.n===n)&&ownMet(x.name,r));return f?f.name:null};
 const met=(n,r)=>ownMet(n,r)||!!viaOf(n,r);
-const covF=(n,r)=>REC.some(x=>x.ing.some(i=>i.n===n)&&ownMet(x.name,r));
+const covF=(n,r)=>FREC().some(x=>x.ing.some(i=>i.n===n)&&ownMet(x.name,r));
 const needsLater=(n,from)=>R[n].some(r=>r.rb>from&&!covF(n,r));
-const eff=n=>{let m=own(n);for(const x of REC)if(x.ing.some(i=>i.n===n)){const t=own(x.name);if(t>m)m=t}return m};
+const eff=n=>{let m=own(n);for(const x of FREC())if(x.ing.some(i=>i.n===n)){const t=own(x.name);if(t>m)m=t}return m};
 const vl=(n,r)=>{const v=viaOf(n,r);return v?` <span class="via">via ${v}</span>`:""};
 const tl=r=>TN[r.t]+(r.k?" "+CN[r.k]:"");
 const kd=k=>k?`<i class="kd k${k}"></i>`:"";
 const tlh=r=>kd(r.k)+tl(r);
-const hasK=n=>R[n].some(r=>r.k&&r.rb>P().cur);
+const hasK=n=>(R[n]||[]).some(r=>r.k&&r.rb>P().cur)||!!(P().xf&&P().xf[n]);
 const kpick=n=>"";
 const tiers=n=>`<div class="tiers">${AB.map((a,i)=>`<button class="t${i}${i<=eff(n)?" l":""}${i>own(n)&&i<=eff(n)?" inh":""}${i===7&&i<=own(n)&&colOf(n)?" k"+colOf(n):""}" data-n="${n}" data-t="${i}"${i>own(n)&&i<=eff(n)?` title="${TN[i]} via a fusion droid you own"`:""}><span class="ab">${a}</span><span class="fu">${TN[i]}</span></button>`).join("")}</div>`;
 function card(n,ctx){
@@ -791,7 +795,7 @@ const chips=(n,o,t)=>{let c=0;for(let i=Math.max(o,0)+1;i<=t;i++)c+=CC[rar(n)][i
 const rbadge=n=>`<span class="rar" style="color:${RC[rar(n)]};border-color:${RC[rar(n)]}">${RK[rar(n)]}</span>`;
 const route=(n,from,lab,hl)=>{const l=R[n].filter(r=>r.rb>from),g=[];l.forEach(r=>{const p=g[g.length-1];if(p&&p.t===r.t&&p.k===r.k)p.rbs.push(r.rb);else g.push({t:r.t,k:r.k,rbs:[r.rb]})});return l.length?`<div class="route"><span>${lab}</span>${g.map(r=>`<span class="rc t${r.t}${r.k?" k"+r.k:""} l${met(n,r)?" got":""}${r.rbs.includes(hl)?" hl":""}" title="${tl(r)}">${kd(r.k)}R${r.rbs.join(" &middot; R")}</span>`).join("")}</div>`:""};
 const costFor=(n,t)=>{const o=own(n);let r=o>=0?{c:chips(n,o,t),src:n,from:o,via:null}:null;
- for(const f of REC){if(!f.ing.some(i=>i.n===n)||own(f.name)<0)continue;const fo=own(f.name),c=chips(f.name,fo,t);if(!r||c<r.c)r={c,src:f.name,from:fo,via:f.name}}
+ for(const f of FREC()){if(!f.ing.some(i=>i.n===n)||own(f.name)<0)continue;const fo=own(f.name),c=chips(f.name,fo,t);if(!r||c<r.c)r={c,src:f.name,from:fo,via:f.name}}
  return r||{c:chips(n,o,t),src:n,from:o,via:null}};
 const gc=(n,o,t)=>{const k=costFor(n,t),c=!S.chipsOff&&t>0&&t>eff(n)?k.c:0;if(!c)return"";const bd=[];for(let i=Math.max(k.from,0)+1;i<=t;i++)bd.push(TN[i]+" "+CC[rar(k.src)][i-1].toLocaleString());return`<span class="gc" title="${k.via?"Upgrade "+k.via+" instead: ":""}${bd.join(" + ")}">+ ${c.toLocaleString()} for ${TN[t]}${k.via?" via "+k.via:""}</span>`};
 let FA={};
@@ -828,9 +832,13 @@ function fpanel(nx,cur,ah){const fu=P().fused||{},open=REC.filter(r=>r.n>cur&&r.
  return `<aside class="fp" id="fpanel"><div class="fph"><b>&#9883; Fusion</b><button class="fpt" data-fpt="1" title="Collapse" aria-label="Collapse the fusion panel" aria-expanded="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>`+
  (open.length?open.map(r=>frow(r,r.name===ex)).join(""):`<div class="fnote">No fusions coming up.</div>`)+`</aside>`}
 function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span></div><div class="fi">${ingp(r)}</div>${cpo(r)}<div class="fact">${rchip(r)}<button class="fzb${f?" on":ready(r)?" rd":""}" data-fz="${r.name}">${f?"&#10003; Fused":ready(r)?"Fuse now":"Mark as fused"}</button></div></div>`}
+const ALLREC={};PATHS.forEach(p=>(p.rec||"").split("\n").filter(Boolean).forEach(l=>{const[n,name,ing]=l.split("|"),m={};ing.split(" + ").forEach(x=>m[x]=(m[x]||0)+1);if(!ALLREC[name])ALLREC[name]={n:+n,name,ing:Object.entries(m).map(([a,c])=>({n:a,c})),path:p.name}}));
+const FREC=()=>REC.concat(Object.keys(P().xf||{}).filter(n=>!FUS[n]&&ALLREC[n]).map(n=>ALLREC[n]));
+function xfBox(){const xf=P().xf||{},names=Object.keys(xf).filter(n=>ALLREC[n]).sort(),avail=Object.values(ALLREC).filter(r=>!FUS[r.name]&&!xf[r.name]).sort((a,b)=>a.name.localeCompare(b.name));
+ return `<h2>Other fusion droids you own${names.length?" ("+names.length+")":""}</h2><p class="fnote">Fusion droids from other paths count for their ingredients too. Add one and set its tier.</p>`+(names.length?`<div class="grid">${names.map(n=>{const r=ALLREC[n];return `<div class="fc xf"><div class="fh"><span class="fm"><b>${n}</b>${rbadge(n)}<span class="mut sm0">${r.path}</span></span><button type="button" class="ghost xr" data-xr="${n}" title="Remove" aria-label="Remove ${n}">&times;</button></div><div class="fi">${r.ing.map(i=>`<span class="ing"><i style="background:${RC[rar(i.n)]}"></i>${i.n}${i.c>1?`<b>&times;${i.c}</b>`:""}</span>`).join("")}</div>${tiers(n)}</div>`}).join("")}</div>`:"")+`<select id="xs" class="xsel" aria-label="Add a fusion droid"><option value="">+ Add a fusion droid…</option>${avail.map(r=>`<option value="${r.name}">${r.name} · ${RK[rar(r.name)]} · ${r.path}</option>`).join("")}</select>`}
 function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.filter(r=>!fu[r.name]),done=td.filter(r=>fu[r.name]),tot={};open.forEach(r=>r.ing.forEach(i=>tot[i.n]=(tot[i.n]||0)+i.c-hv(r,i)));const nr=open.filter(ready).length,tt=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
- if(!td.length)return `<div class="empty">No fusion droids left on this path</div>`;
- return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(open.length?`<div class="okm${nr?"":" mute"}">${nr?"&#10003; "+nr+" of "+open.length+" ready to fuse":"Tap an ingredient when you have it to track what is ready"}</div>`:"")+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:open.length?`<div class="okm">&#10003; You have everything for the remaining fusions</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")}
+ if(!td.length)return `<div class="empty">No fusion droids left on this path</div>`+xfBox();
+ return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(open.length?`<div class="okm${nr?"":" mute"}">${nr?"&#10003; "+nr+" of "+open.length+" ready to fuse":"Tap an ingredient when you have it to track what is ready"}</div>`:"")+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:open.length?`<div class="okm">&#10003; You have everything for the remaining fusions</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")+xfBox()}
 let armT,PM=null;function arm(k){S.arm=k;clearTimeout(armT);armT=setTimeout(()=>{if(S.arm===k){S.arm=null;render()}},10000);render()}
 function dd(id,items,sel,label,right){return `<div class="dd${right?" r":""}${S.open===id?" open":""}"><button class="ddb" data-dd="${id}"><span>${label}</span><span>&#9662;</span></button><div class="ddl">${items.map(i=>`<button class="ddi${i.v==sel?" sel":""}" data-pick="${id}" data-v="${i.v}">${i.l}</button>`).join("")}</div></div>`}
 function syncFused(){const p=P();p.fused=p.fused||{};p.fc=p.fc||{};let ch=0;REC.forEach(r=>{const o=own(r.name),f=p.fc[r.name];if(o>=0&&!p.fused[r.name]){p.fused[r.name]=true;p.fc[r.name]={used:[],auto:true};ch=1}else if(o<0&&p.fused[r.name]&&f&&f.auto){p.fused[r.name]=false;delete p.fc[r.name];ch=1}});if(ch)save()}
@@ -906,6 +914,7 @@ document.addEventListener("click",e=>{
  else if(d.theme)S.theme=d.theme;
  else if(d.scale)S.scale=Math.min(1.5,Math.max(.8,Math.round(((S.scale||1)+.1*+d.scale)*10)/10));
  else if(d.kc){const n=d.kn;P().col=P().col||{};if(colOf(n)===d.kc)delete P().col[n];else{P().col[n]=d.kc;P().own[n]=Math.max(own(n),7)}S.kt=null}
+ else if(d.xr){const n=d.xr;delete (P().xf||{})[n];delete P().own[n];delete P().col[n]}
  else if(d.hfus)S.hideFus=false
  else if(d.fpt)S.fpOpen=S.fpOpen===false
  else if(d.fx){const cur=P().cur,fu=P().fused||{},o=REC.filter(r=>r.n>cur&&!fu[r.name]).sort((a,b)=>a.n-b.n),ex=S.fx===undefined?(o[0]&&o[0].name):S.fx;S.fx=ex===d.fx?null:d.fx}
@@ -934,6 +943,7 @@ document.addEventListener("change",e=>{
  if(e.target.id==="jump"){P().cur=+e.target.value}
  else if(e.target.id==="path"){S.path=e.target.value;load()}
  else if(e.target.id==="cc"){S.chipsOff=!e.target.checked}
+ else if(e.target.id==="xs"){const v=e.target.value;if(v&&ALLREC[v]){P().xf=P().xf||{};P().xf[v]=true}}
  else if(e.target.id==="hf"){S.hideFus=e.target.checked}
  else return;
  save();render();
