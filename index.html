@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Droid Tracker</title>
-<meta name="claude:search" content="A rebirth checklist for the Fortnite Star Wars Droid Tycoon. Pick one of six paths, tick the droid tiers and Kyber colours you own for each of the 50 rebirths, and see what to get next, what is safe to sell and which fusion droids to make. Comes in orange, purple, blue and a light glass theme. Also known as a progress tracker or rebirth guide.">
+<meta name="claude:search" content="A rebirth checklist for the Fortnite Star Wars Droid Tycoon. Pick one of six paths, tick the droid tiers and Kyber colours you own for each of the 55 rebirths, and see what to get next, what is safe to sell and which fusion droids to make. Comes in orange, purple, blue and a light glass theme. Also known as a progress tracker or rebirth guide.">
 <script>try{var t=JSON.parse(localStorage.getItem("droidTrackerV3")||"{}").theme;document.documentElement.dataset.theme=["orange","purple","blue","glass"].includes(t)?t:"purple"}catch(e){document.documentElement.dataset.theme="purple"}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%23120d0a%27/%3E%3Cg%20fill=%27none%27%20stroke=%27%23ff8a3d%27%20stroke-width=%276%27%20stroke-linecap=%27round%27%3E%3Cpath%20d=%27M16%2026A17%2017%200%200%201%2046%2022%27/%3E%3Cpath%20d=%27M48%2038A17%2017%200%200%201%2018%2042%27/%3E%3C/g%3E%3Cpath%20fill=%27%23ff8a3d%27%20d=%27M32%2023l2.8%206.2L41%2032l-6.2%202.8L32%2041l-2.8-6.2L23%2032l6.2-2.8z%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -277,7 +277,7 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 
 
 .kd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-shadow:0 0 0 1px #0006,inset 0 1px 1px #fff7}
-.kG{background:#3ddc5f}.kB{background:#3da5ff}.kP{background:#a45cff}.kY{background:#ffd83a}
+.kG{background:#3ddc5f}.kB{background:#3da5ff}.kP{background:#a45cff}.kY{background:#ffd83a}.kR{background:#ff3b3b}
 .kcp{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;font-weight:700;color:var(--mut)}.kcp span{margin-right:auto}
 .kcp .kb{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid transparent;opacity:.8;box-shadow:inset 0 -3px 5px #0004,inset 0 2px 3px #fff6}
 .kcp .kb.on{opacity:1;border-color:var(--tx);box-shadow:0 0 0 2px var(--card),inset 0 -3px 5px #0004,inset 0 2px 3px #fff6}
@@ -293,12 +293,13 @@ button:active:not(:disabled){transform:translateY(0) scale(.97)}
 .fi{display:flex;flex-wrap:wrap;gap:6px}.fc .route{margin:0}
 .fzb{align-self:flex-start;font-weight:700;font-size:12px;padding:6px 12px}.fzb.on{background:#17462c;border-color:#2f9d62;color:#8ff0b6}
 
-:root .rc.l.kG,:root .rc.l.kB,:root .rc.l.kP,:root .rc.l.kY{text-shadow:none;border:1px solid #0003}
+:root .rc.l.kG,:root .rc.l.kB,:root .rc.l.kP,:root .rc.l.kY,:root .rc.l.kR{text-shadow:none;border:1px solid #0003}
 :root .rc.l.kG{background:linear-gradient(180deg,#6ff08c,#2fc454);color:#06310f}
 :root .rc.l.kB{background:linear-gradient(180deg,#68b6ff,#2a7fe6);color:#04204a}
 :root .rc.l.kP{background:linear-gradient(180deg,#b886ff,#8a46f0);color:#fff}
 :root .rc.l.kY{background:linear-gradient(180deg,#ffe775,#f2bf1c);color:#3a2900}
-.rc.l.kG .kd,.rc.l.kB .kd,.rc.l.kP .kd,.rc.l.kY .kd{display:none}
+:root .rc.l.kR{background:linear-gradient(180deg,#ff6a6a,#d71f1f);color:#fff}
+.rc.l.kG .kd,.rc.l.kB .kd,.rc.l.kP .kd,.rc.l.kY .kd,.rc.l.kR .kd{display:none}
 
 button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
 .ing .ck{color:#5fd38d;font-weight:900;font-size:12px;margin-right:-2px}
@@ -358,12 +359,13 @@ button.ing{cursor:pointer;font-family:inherit;line-height:1.3}
 .tiers button.t7.l.kB{background:linear-gradient(180deg,#68b6ff,#2a7fe6);color:#04204a;text-shadow:none;box-shadow:inset 0 1px 0 #fff6}
 .tiers button.t7.l.kP{background:linear-gradient(180deg,#b886ff,#8a46f0);color:#fff;text-shadow:none;box-shadow:inset 0 1px 0 #fff4}
 .tiers button.t7.l.kY{background:linear-gradient(180deg,#ffe775,#f2bf1c);color:#3a2900;text-shadow:none;box-shadow:inset 0 1px 0 #fff6}
+.tiers button.t7.l.kR{background:linear-gradient(180deg,#ff6a6a,#d71f1f);color:#fff;text-shadow:none;box-shadow:inset 0 1px 0 #fff5}
 .tchip{display:inline-block;padding:4px 9px;border-radius:7px;font-size:11px;font-weight:800;white-space:nowrap;line-height:1.2}.tchip.low{box-shadow:0 0 0 2px #ffc266;color-scheme:dark}
 .kt{position:absolute;left:0;top:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--pan);border:1px solid var(--hb,var(--line));box-shadow:0 16px 40px -8px #000d;opacity:0;transform:scale(.5);pointer-events:none;transition:transform .24s cubic-bezier(.2,1.35,.4,1),opacity .14s;white-space:nowrap}
 .kt.show{opacity:1;transform:none;pointer-events:auto}
 .ktl{font-size:12px;color:var(--mut);font-weight:700}
 .ktb{display:flex;gap:6px}.kt .kb{padding:9px 13px;border-radius:11px;font-weight:800;font-size:13px;border:2px solid transparent;color:#101010}
-.kt .kb.kG{background:linear-gradient(180deg,#6ff08c,#2fc454)}.kt .kb.kB{background:linear-gradient(180deg,#68b6ff,#2a7fe6)}.kt .kb.kP{background:linear-gradient(180deg,#b886ff,#8a46f0);color:#fff}.kt .kb.kY{background:linear-gradient(180deg,#ffe775,#f2bf1c)}
+.kt .kb.kG{background:linear-gradient(180deg,#6ff08c,#2fc454)}.kt .kb.kB{background:linear-gradient(180deg,#68b6ff,#2a7fe6)}.kt .kb.kP{background:linear-gradient(180deg,#b886ff,#8a46f0);color:#fff}.kt .kb.kY{background:linear-gradient(180deg,#ffe775,#f2bf1c)}.kt .kb.kR{background:linear-gradient(180deg,#ff6a6a,#d71f1f)}
 .kt .kb.on{border-color:#fff}.kt .kb:hover{filter:brightness(1.1)}.ktx{background:none;border:0;font-size:20px;color:var(--mut);padding:2px 8px}
 .ktc{position:absolute;left:var(--ox,50%);width:14px;height:14px;margin-left:-7px;background:var(--pan);border:1px solid var(--hb,var(--line));transform:rotate(45deg)}
 .kt.dn .ktc{bottom:-8px;border-top:0;border-left:0}.kt.upc .ktc{top:-8px;border-bottom:0;border-right:0}
@@ -449,7 +451,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|500Qa|*|BI-BIT:KY/B,STRIKE-ORB:KY/P,TRI-TEK:KY/P
 48|800Qa|*|STRD-3:KY/B,UTIL-TEC:KY/P,SEN-TRI:KY/Y
 49|1.30Qt|*|OPT-AR:KY/P,B2 SUPER:KY/P,TRAK-R:KY/Y
-50|2.10Qt|*|N-UL:KY/P,J09-4MN:KY/Y,RIC-1200:KY/Y`,rec:`41|SKM-MR|SNOW MOUSE + A-LT + A-LT|152
+50|2.10Qt|*|N-UL:KY/P,J09-4MN:KY/Y,RIC-1200:KY/Y
+51|3.50Qt|*|KT:KY/P,OPTI-POD:KY/Y,KL-NK:KY/Y
+52|5.80Qt|*|ORB-WALKER:KY/Y,LO:KY/Y,RIV-3T:KY/Y
+53|9.50Qt|*|AMP WALKER:KY/Y,LUG-G:KY/Y,LOADLIFTER:KY/R
+54|15.5Qt|*|OPTI-STRK:KY/R,X-ONK:KY/Y,MO-TRAK:KY/Y
+55|26Qt|*|AX-L:KY/Y,RIC:KY/R,KX:KY/R`,rec:`41|SKM-MR|SNOW MOUSE + A-LT + A-LT|152
 42|HV-EE|J09-4MN + BB9 + BB9|73
 43|ARM-CORE|B2 HEAVY + ARG + ARG|115
 44|FUS-3|R7 + B-U4D + B-U4D|60
@@ -458,7 +465,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|BI-BIT|EGL + R9 + R9|220
 48|STRD-3|MPH + SENATE HOVERCAM + SENATE HOVERCAM|44
 49|OPT-AR|B2 SUPER + R2 + R2|157
-50|N-UL|BB + GUNRUNNER + B1 HEAVY|63`},{id:"p2",name:"Path 2",raw:`1|10K|*|MOUSE:DF,GONK:DF,ID10:DF
+50|N-UL|BB + GUNRUNNER + B1 HEAVY|63
+51|KL-NK|RIC + PZ + PZ|37
+52|RIV-3T|KX + RIC + IG|75
+53|LUG-G|LOADLIFTER + R5 + ID10|58
+54|X-ONK|KX + KX + GONK|66
+55|AX-L|IG + IG + MPH|106`},{id:"p2",name:"Path 2",raw:`1|10K|*|MOUSE:DF,GONK:DF,ID10:DF
 2|150K|SENATE HOVERCAM|ROLL-R:DF,NAV-EX:DF,SENATE HOVERCAM:DF
 3|975K||R4:DF,VECT-ARM:DF,BDX EXPLORER:GD
 4|2.95M||2BB:GD,BAL-CORE:GD,ORB-WALKER:DF
@@ -507,7 +519,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|500Qa|*|N-UL:KY/B,MO-TRAK:KY/P,RIC-1200:KY/P
 48|800Qa|*|AX-L:KY/B,GROUNDMECH:KY/P,IG:KY/Y
 49|1.30Qt|*|STRD-3:KY/P,OPTI-POD:KY/P,B1 HEAVY:KY/Y
-50|2.10Qt|*|RO-TOR:KY/P,UTIL-TEC:KY/Y,MPH:KY/Y`,rec:`41|X-ONK|KX + KX + GONK|66
+50|2.10Qt|*|RO-TOR:KY/P,UTIL-TEC:KY/Y,MPH:KY/Y
+51|3.50Qt|*|R6:KY/P,SCRP-R:KY/Y,AMP WALKER:KY/Y
+52|5.80Qt|*|ARM-CORE:KY/Y,GUNRUNNER:KY/Y,SNOW MOUSE:KY/Y
+53|9.50Qt|*|ORB-XL:KY/Y,MONO-WLKR:KY/R,DRFT-R:KY/Y
+54|15.5Qt|*|STRIKE-ORB:KY/Y,R2:KY/R,FUS-3:KY/Y
+55|26Qt|*|PZ:KY/R,RIV-3T:KY/Y,TRI-TEK:KY/R`,rec:`41|X-ONK|KX + KX + GONK|66
 42|QIK-BIT|BB9 + GROUNDMECH + GROUNDMECH|84
 43|OPT-AR|B2 SUPER + R2 + R2|157
 44|BI-BIT|EGL + R9 + R9|220
@@ -516,7 +533,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|N-UL|BB + GUNRUNNER + B1 HEAVY|63
 48|AX-L|IG + IG + MPH|106
 49|STRD-3|MPH + SENATE HOVERCAM + SENATE HOVERCAM|44
-50|RO-TOR|BB9 + B1 BATTLE + PIT|73`},{id:"p3",name:"Path 3",raw:`1|10K|*|MOUSE:DF,PIT:DF,GONK:DF
+50|RO-TOR|BB9 + B1 BATTLE + PIT|73
+51|SCRP-R|GROUNDMECH + R6 + GONK|260
+52|ARM-CORE|B2 HEAVY + ARG + ARG|115
+53|ORB-XL|B2-RP + GUNRUNNER + CB|84
+54|FUS-3|R7 + B-U4D + B-U4D|60
+55|RIV-3T|KX + RIC + IG|75`},{id:"p3",name:"Path 3",raw:`1|10K|*|MOUSE:DF,PIT:DF,GONK:DF
 2|150K||2BB:DF,R3:DF,SENATE HOVERCAM:DF
 3|975K||R4:DF,R5:DF,R8:DF
 4|2.95M||R9:GD,B1 BATTLE:GD,B1 SECURITY:GD
@@ -565,7 +587,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|500Qa|*|RIV-3T:KY/B,SNOW MOUSE:KY/P,CYCLENS:KY/P
 48|800Qa|*|MO-TRO:KY/B,PLNK:KY/P,PZ:KY/Y
 49|1.30Qt|*|LOW-MO:KY/P,ORB-WALKER:KY/P,ECG:KY/Y
-50|2.10Qt|*|HV-EE:KY/P,BB:KY/Y,KX:KY/Y`,rec:`41|AXI-POD|RIC + R7 + BDX EXPLORER|135
+50|2.10Qt|*|HV-EE:KY/P,BB:KY/Y,KX:KY/Y
+51|3.50Qt|*|SEN-TRI:KY/P,CYCLO-GRAV:KY/Y,KL-NK:KY/Y
+52|5.80Qt|*|N-UL:KY/Y,RIC:KY/Y,LEP:KY/Y
+53|9.50Qt|*|OPT-AR:KY/Y,TRAK-R:KY/R,B2 HEAVY:KY/Y
+54|15.5Qt|*|GROUNDMECH:KY/Y,B2 SUPER:KY/R,RO-TOR:KY/Y
+55|26Qt|*|QIK-BIT:KY/Y,LOADLIFTER:KY/R,DRFT-R:KY/R`,rec:`41|AXI-POD|RIC + R7 + BDX EXPLORER|135
 42|STRD-3|MPH + SENATE HOVERCAM + SENATE HOVERCAM|44
 43|SCRP-R|GROUNDMECH + R6 + GONK|260
 44|SRV-O|RIC-1200 + B1 HEAVY + B1 HEAVY|96
@@ -574,7 +601,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|RIV-3T|KX + RIC + IG|75
 48|MO-TRO|ECG + A-LT + A-LT|88
 49|LOW-MO|LOADLIFTER + A-LT + A-LT|70
-50|HV-EE|J09-4MN + BB9 + BB9|73`},{id:"p4",name:"Path 4",raw:`1|10K|*|ID10:DF,PIT:DF,DRK-1 PROBE:DF
+50|HV-EE|J09-4MN + BB9 + BB9|73
+51|KL-NK|RIC + PZ + PZ|37
+52|N-UL|BB + GUNRUNNER + B1 HEAVY|63
+53|OPT-AR|B2 SUPER + R2 + R2|157
+54|RO-TOR|BB9 + B1 BATTLE + PIT|73
+55|QIK-BIT|BB9 + GROUNDMECH + GROUNDMECH|84`},{id:"p4",name:"Path 4",raw:`1|10K|*|ID10:DF,PIT:DF,DRK-1 PROBE:DF
 2|150K||R3:DF,2BB:DF,SENATE HOVERCAM:DF
 3|975K||R4:DF,R5:GD,R8:GD
 4|2.95M||R9:GD,B1 BATTLE:GD,B1 SECURITY:GD
@@ -623,7 +655,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|500Qa|*|X-ONK:KY/B,EGL:KY/P,MPH:KY/P
 48|800Qa|*|BI-BIT:KY/B,R2:KY/P,KT:KY/Y
 49|1.30Qt|*|SRV-O:KY/P,TDA:KY/P,HAUL-R:KY/Y
-50|2.10Qt|*|SKM-MR:KY/P,STRIKE-ORB:KY/Y,LOADLIFTER:KY/Y`,rec:`41|LUG-G|LOADLIFTER + R5 + ID10|58
+50|2.10Qt|*|SKM-MR:KY/P,STRIKE-ORB:KY/Y,LOADLIFTER:KY/Y
+51|3.50Qt|*|B2 HEAVY:KY/Y,LEP:KY/P,LOW-MO:KY/Y
+52|5.80Qt|*|AX-L:KY/Y,TRI-TEK:KY/Y,MO-TRAK:KY/Y
+53|9.50Qt|*|HV-EE:KY/Y,MONO-WLKR:KY/R,IG:KY/Y
+54|15.5Qt|*|STRD-3:KY/Y,TRAK-R:KY/Y,B2 SUPER:KY/R
+55|26Qt|*|N-UL:KY/Y,PZ:KY/R,RIC-1200:KY/R`,rec:`41|LUG-G|LOADLIFTER + R5 + ID10|58
 42|ORB-XL|B2-RP + GUNRUNNER + CB|84
 43|TOR-Q|B2-RP + KT + KT|65
 44|SCRP-R|GROUNDMECH + R6 + GONK|260
@@ -632,7 +669,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|X-ONK|KX + KX + GONK|66
 48|BI-BIT|EGL + R9 + R9|220
 49|SRV-O|RIC-1200 + B1 HEAVY + B1 HEAVY|96
-50|SKM-MR|SNOW MOUSE + A-LT + A-LT|152`},{id:"p5",name:"Path 5",raw:`1|10K|ID10, GONK|ID10:DF,MOUSE:DF,GONK:DF
+50|SKM-MR|SNOW MOUSE + A-LT + A-LT|152
+51|LOW-MO|LOADLIFTER + A-LT + A-LT|70
+52|AX-L|IG + IG + MPH|106
+53|HV-EE|J09-4MN + BB9 + BB9|73
+54|STRD-3|MPH + SENATE HOVERCAM + SENATE HOVERCAM|44
+55|N-UL|BB + GUNRUNNER + B1 HEAVY|63`},{id:"p5",name:"Path 5",raw:`1|10K|ID10, GONK|ID10:DF,MOUSE:DF,GONK:DF
 2|150K||2BB:DF,IMPERIAL PROBE:GD,ROLL-R:DF
 3|975K|VECT-ARM|R4:DF,VECT-ARM:DF,BDX EXPLORER:GD
 4|2.95M|R9, B1 SECURITY|R9:GD,B1 BATTLE:GD,B1 SECURITY:GD
@@ -681,7 +723,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|500Qa|*|ARM-CORE:KY/B,J09-4MN:KY/P,DRFT-R:KY/P
 48|800Qa|*|AXI-POD:KY/B,MONO-WLKR:KY/P,AMP WALKER:KY/Y
 49|1.30Qt|*|ORB-XL:KY/P,LNG-SHOT:KY/P,PLNK:KY/Y
-50|2.10Qt|*|TOR-Q:KY/P,EGL:KY/Y,SNOW MOUSE:KY/Y`,rec:`41|RO-TOR|BB9 + B1 BATTLE + PIT|73
+50|2.10Qt|*|TOR-Q:KY/P,EGL:KY/Y,SNOW MOUSE:KY/Y
+51|3.50Qt|*|HAUL-R:KY/P,SRV-O:KY/Y,CYCLENS:KY/Y
+52|5.80Qt|*|STRIKE-ORB:KY/Y,X-ONK:KY/Y,TRI-TEK:KY/Y
+53|9.50Qt|*|BI-BIT:KY/Y,UTIL-TEC:KY/Y,B2 HEAVY:KY/R
+54|15.5Qt|*|MO-TRO:KY/Y,MO-TRAK:KY/Y,IG:KY/R
+55|26Qt|*|PROTO-ROLLER:KY/R,SKM-MR:KY/Y,TDA:KY/R`,rec:`41|RO-TOR|BB9 + B1 BATTLE + PIT|73
 42|N-UL|BB + GUNRUNNER + B1 HEAVY|63
 43|LOW-MO|LOADLIFTER + A-LT + A-LT|70
 44|LUG-G|LOADLIFTER + R5 + ID10|58
@@ -690,7 +737,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|ARM-CORE|B2 HEAVY + ARG + ARG|115
 48|AXI-POD|RIC + R7 + BDX EXPLORER|135
 49|ORB-XL|B2-RP + GUNRUNNER + CB|84
-50|TOR-Q|B2-RP + KT + KT|65`},{id:"p6",name:"Path 6",raw:`1|10K|MOUSE, ID10|GONK:DF,MOUSE:DF,ID10:DF
+50|TOR-Q|B2-RP + KT + KT|65
+51|SRV-O|RIC-1200 + B1 HEAVY + B1 HEAVY|96
+52|X-ONK|KX + KX + GONK|66
+53|BI-BIT|EGL + R9 + R9|220
+54|MO-TRO|ECG + A-LT + A-LT|88
+55|SKM-MR|SNOW MOUSE + A-LT + A-LT|152`},{id:"p6",name:"Path 6",raw:`1|10K|MOUSE, ID10|GONK:DF,MOUSE:DF,ID10:DF
 2|150K|PIT|PIT:DF,EG-58:DF,2BB:DF
 3|975K|R3|R3:DF,R4:DF,ROLL-R:DF
 4|2.95M||EG-58:GD,R9:GD,B1 SECURITY:GD
@@ -739,7 +791,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|500Qa|*|HV-EE:KY/B,LNG-SHOT:KY/P,LOADLIFTER:KY/P
 48|800Qa|*|ARM-CORE:KY/B,LEP:KY/P,LO:KY/Y
 49|1.30Qt|*|QIK-BIT:KY/P,GUNRUNNER:KY/P,B2 HEAVY:KY/Y
-50|2.10Qt|*|FUS-3:KY/P,LOM:KY/Y,OPTI-STRK:KY/Y`,rec:`41|MO-TRO|ECG + A-LT + A-LT|88
+50|2.10Qt|*|FUS-3:KY/P,LOM:KY/Y,OPTI-STRK:KY/Y
+51|3.50Qt|*|BB:KY/P,AMP WALKER:KY/Y,LUG-G:KY/Y
+52|5.80Qt|*|STRIKE-ORB:KY/Y,AXI-POD:KY/Y,MO-TRAK:KY/Y
+53|9.50Qt|*|SCRP-R:KY/Y,MECHA-DROID:KY/R,CYCLENS:KY/Y
+54|15.5Qt|*|TRAK-R:KY/Y,ORB-XL:KY/Y,IG:KY/R
+55|26Qt|*|RO-TOR:KY/Y,PZ:KY/R,MONO-WLKR:KY/R`,rec:`41|MO-TRO|ECG + A-LT + A-LT|88
 42|AX-L|IG + IG + MPH|106
 43|RIV-3T|KX + RIC + IG|75
 44|OPT-AR|B2 SUPER + R2 + R2|157
@@ -748,7 +805,12 @@ const PATHS=[{id:"p1",name:"Path 1",raw:`1|10K|*|CB:DF,PIT:DF,DRK-1 PROBE:DF
 47|HV-EE|J09-4MN + BB9 + BB9|73
 48|ARM-CORE|B2 HEAVY + ARG + ARG|115
 49|QIK-BIT|BB9 + GROUNDMECH + GROUNDMECH|84
-50|FUS-3|R7 + B-U4D + B-U4D|60`}];
+50|FUS-3|R7 + B-U4D + B-U4D|60
+51|LUG-G|LOADLIFTER + R5 + ID10|58
+52|AXI-POD|RIC + R7 + BDX EXPLORER|135
+53|SCRP-R|GROUNDMECH + R6 + GONK|260
+54|ORB-XL|B2-RP + GUNRUNNER + CB|84
+55|RO-TOR|BB9 + B1 BATTLE + PIT|73`}];
 let D,R,SELL,NAMES,REC,FUS;
 function load(){
  const p=PATHS.find(x=>x.id===S.path)||PATHS[0];S.path=p.id;
@@ -765,8 +827,8 @@ const RN={"SENATE HOVER":"SENATE HOVERCAM"};
 try{for(const id in S.p){const p=S.p[id];for(const k of ["own","sold"])if(p&&p[k])for(const o in RN)if(o in p[k]){p[k][RN[o]]=p[k][o];delete p[k][o]}}if(S.rar)for(const o in RN)if(o in S.rar){S.rar[RN[o]]=S.rar[o];delete S.rar[o]}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const P=()=>S.p[S.path],own=n=>P().own[n]??-1;
-const CN={G:"Green",B:"Blue",P:"Purple",Y:"Yellow"},KCL=["G","B","P","Y"],colOf=n=>(P().col||{})[n]||"";
-const COLR={G:0,B:1,P:2,Y:3};
+const CN={G:"Green",B:"Blue",P:"Purple",Y:"Yellow",R:"Red"},KCL=["G","B","P","Y","R"],colOf=n=>(P().col||{})[n]||"";
+const COLR={G:0,B:1,P:2,Y:3,R:4};
 const colOk=(c,k)=>!k||(c in COLR&&COLR[c]>=COLR[k]);
 const ownMet=(n,r)=>own(n)>=r.t&&colOk(colOf(n),r.k);
 const viaOf=(n,r)=>{if(ownMet(n,r))return null;const f=FREC().find(x=>x.ing.some(i=>i.n===n)&&ownMet(x.name,r));return f?f.name:null};
@@ -789,6 +851,7 @@ function card(n,ctx){
 }
 const KN={C:"GONK,MOUSE,IMPERIAL PROBE,R8,CB,DRK-1 PROBE,PIT,ID10,R3,R5,B1 BATTLE",R:"2BB,A-LT,ARG,B1 SECURITY,BAL-CORE,BDX EXPLORER,B-U4D,HOV-R,EG-58,R4,R9,NAV-EX,ROLL-R,VECT-ARM,SENATE HOVERCAM",E:"AMP WALKER,B1 HEAVY,BB,GROUNDMECH,HAUL-R,LO,SEN-TRI,OPTI-POD,ORB-WALKER,R6,R2,STRIKE-ORB,GUNRUNNER,B2 HEAVY,B2 SUPER,TRAK-R,UTIL-TEC,LNG-SHOT,EGL,KT,MPH,ARM-CORE,BI-BIT,STRD-3,OPT-AR,N-UL,SCRP-R,LOM",L:"B2-RP,BB9,CYCLO-GRAV,OPTI-STRK,MECHA-DROID,MONO-WLKR,PROTO-ROLLER,R7,J09-4MN,PLNK,HV-EE,FUS-3,RO-TOR,PZ,ORB-XL,QIK-BIT,TOR-Q",M:"CYCLENS,DRFT-R,IG,KX,LOADLIFTER,RIC-1200,TRI-TEK,MO-TRAK,RIC,SNOW MOUSE,LEP,ECG,TDA,SKM-MR,SRV-O,AXI-POD,RIV-3T,MO-TRO,LOW-MO,X-ONK,KL-NK,AX-L,LUG-G"},RAR={},RK={C:"Common",R:"Rare",E:"Epic",L:"Legendary",M:"Mythic"},RC={C:"#9aa4b2",R:"#4aa3ff",E:"#b57bff",L:"#ff9f3d",M:"#ff5fa0"};
 for(const k in KN)KN[k].split(",").forEach(n=>RAR[n]=k);
+Object.assign(RAR,{"ZRO-TEC":"R","WHL-EX":"R","BTL-R":"R","QD SENTRY":"C","ION PROBE":"C","LFT-3R":"C"});
 const CC={C:[10,25,40,80,120,180,240],R:[30,60,100,250,400,750,1000],E:[120,180,240,2000,5000,8000,12000],L:[400,1200,2500,6000,16000,24000,30000],M:[4000,8000,14000,30000,60000,90000,110000]};
 const rar=n=>S.rar[n]||RAR[n]||"R",known=n=>!!(S.rar[n]||RAR[n]);
 const chips=(n,o,t)=>{let c=0;for(let i=Math.max(o,0)+1;i<=t;i++)c+=CC[rar(n)][i-1];return c};
@@ -819,7 +882,7 @@ const ingp=r=>r.ing.map(i=>{const h=hv(r,i),full=h>=i.c,wn=warns(r,i).length,pk=
 const fzw=r=>r.ing.map(i=>{const w=warns(r,i);return w.length?`<div class="fw">&#9888; <b>${i.n}</b> ${w.join(" &middot; ")}</div>`:""}).join("");
 const rdyb=r=>ready(r)&&!(P().fused||{})[r.name]?'<span class="rdy2">&#10003; Ready to fuse</span>':"";
 const rchip=r=>{const a=FA[r.name];if(!a||!a.ready||(P().fused||{})[r.name])return"";const f=(R[r.name]||[]).find(y=>y.rb>=r.n),low=f&&a.res<f.t;return`<span class="tchip t${a.res} l${low?" low":""}" title="Result: ${TN[a.res]}${low?" (needs "+TN[f.t]+", upgrade after fusing)":""}">${AB[a.res]}${low?" &#9660;":""}</span>`};
-const usedLater=(n,from)=>REC.some(r=>r.n>from&&!(P().fused||{})[r.name]&&r.ing.some(i=>i.n===n));
+const usedLater=(n,from)=>rar(n)!=="C"&&rar(n)!=="R"&&REC.some(r=>r.n>from&&!(P().fused||{})[r.name]&&r.ing.some(i=>i.n===n));
 const fuses=n=>REC.filter(r=>r.n>P().cur&&!(P().fused||{})[r.name]&&r.ing.some(i=>i.n===n)).map(r=>({r,c:r.ing.find(i=>i.n===n).c}));
 const fuseUse=n=>{const u=fuses(n);return u.length?`<div class="route fu2"><span>Fusion:</span>${u.map(x=>`<span class="fuc" title="Ingredient for ${x.r.name} at R${x.r.n}${x.c>1?" (x"+x.c+")":""}">&#9883; R${x.r.n}${x.c>1?" &times;"+x.c:""}</span>`).join("")}</div>`:""};
 const fz=n=>{const r=FUS[n];return r?`<div class="fz"><span class="fzl">Fuse</span>${ingp(r)}${rdyb(r)}${rchip(r)}</div>${cpo(r)}`:""};
@@ -833,9 +896,10 @@ function fpanel(nx,cur,ah){const fu=P().fused||{},open=REC.filter(r=>r.n>cur&&r.
  (open.length?open.map(r=>frow(r,r.name===ex)).join(""):`<div class="fnote">No fusions coming up.</div>`)+`</aside>`}
 function fcard(r){const cur=P().cur,f=!!(P().fused||{})[r.name];return `<div class="fc${f?" fd":""}"><div class="fh"><span class="fn">R${r.n}</span><span class="fm"><b>${r.name}</b>${rbadge(r.name)}${r.n===cur+1&&!f?'<span class="nxb">Next</span>':""}</span></div><div class="fi">${ingp(r)}</div>${cpo(r)}<div class="fact">${rchip(r)}<button class="fzb${f?" on":ready(r)?" rd":""}" data-fz="${r.name}">${f?"&#10003; Fused":ready(r)?"Fuse now":"Mark as fused"}</button></div></div>`}
 const ALLREC={};PATHS.forEach(p=>(p.rec||"").split("\n").filter(Boolean).forEach(l=>{const[n,name,ing]=l.split("|"),m={};ing.split(" + ").forEach(x=>m[x]=(m[x]||0)+1);if(!ALLREC[name])ALLREC[name]={n:+n,name,ing:Object.entries(m).map(([a,c])=>({n:a,c})),path:p.name}}));
+[["ZRO-TEC","2BB + ID10 + ID10"],["WHL-EX","ARG + MOUSE + MOUSE"],["BTL-R","BDX EXPLORER + R9 + B1 BATTLE"],["QD SENTRY","R5 + R5 + ID10"],["ION PROBE","MOUSE + MOUSE + ID10"],["LFT-3R","GONK + IMPERIAL PROBE + IMPERIAL PROBE"]].forEach(([name,ing])=>{if(ALLREC[name])return;const m={};ing.split(" + ").forEach(x=>m[x]=(m[x]||0)+1);ALLREC[name]={n:0,name,ing:Object.entries(m).map(([a,c])=>({n:a,c})),path:"No path"}});
 const FREC=()=>REC.concat(Object.keys(P().xf||{}).filter(n=>!FUS[n]&&ALLREC[n]).map(n=>ALLREC[n]));
-function xfBox(){const xf=P().xf||{},names=Object.keys(xf).filter(n=>ALLREC[n]).sort(),avail=Object.values(ALLREC).filter(r=>!FUS[r.name]&&!xf[r.name]).sort((a,b)=>a.name.localeCompare(b.name));
- return `<h2>Other fusion droids you own${names.length?" ("+names.length+")":""}</h2><p class="fnote">Fusion droids from other paths count for their ingredients too. Add one and set its tier.</p>`+(names.length?`<div class="grid">${names.map(n=>{const r=ALLREC[n];return `<div class="fc xf"><div class="fh"><span class="fm"><b>${n}</b>${rbadge(n)}<span class="mut sm0">${r.path}</span></span><button type="button" class="ghost xr" data-xr="${n}" title="Remove" aria-label="Remove ${n}">&times;</button></div><div class="fi">${r.ing.map(i=>`<span class="ing"><i style="background:${RC[rar(i.n)]}"></i>${i.n}${i.c>1?`<b>&times;${i.c}</b>`:""}</span>`).join("")}</div>${tiers(n)}</div>`}).join("")}</div>`:"")+`<select id="xs" class="xsel" aria-label="Add a fusion droid"><option value="">+ Add a fusion droid…</option>${avail.map(r=>`<option value="${r.name}">${r.name} · ${RK[rar(r.name)]} · ${r.path}</option>`).join("")}</select>`}
+function xfBox(){const xf=P().xf||{},names=Object.keys(xf).filter(n=>ALLREC[n]).sort(),avail=Object.values(ALLREC).filter(r=>!(FUS[r.name]&&FUS[r.name].n>P().cur)&&!xf[r.name]).sort((a,b)=>a.name.localeCompare(b.name));
+ return `<h2>Other fusion droids you own${names.length?" ("+names.length+")":""}</h2><p class="fnote">Any fusion droid that isn't a requirement on this path. It still counts for its ingredients. Add one and set its tier.</p>`+(names.length?`<div class="grid">${names.map(n=>{const r=ALLREC[n];return `<div class="fc xf"><div class="fh"><span class="fm"><b>${n}</b>${rbadge(n)}<span class="mut sm0">${r.path}</span></span><button type="button" class="ghost xr" data-xr="${n}" title="Remove" aria-label="Remove ${n}">&times;</button></div><div class="fi">${r.ing.map(i=>`<span class="ing"><i style="background:${RC[rar(i.n)]}"></i>${i.n}${i.c>1?`<b>&times;${i.c}</b>`:""}</span>`).join("")}</div>${tiers(n)}</div>`}).join("")}</div>`:"")+`<select id="xs" class="xsel" aria-label="Add a fusion droid"><option value="">+ Add a fusion droid…</option>${avail.map(r=>`<option value="${r.name}">${r.name} · ${RK[rar(r.name)]} · ${r.path}</option>`).join("")}</select>`}
 function fusView(cur){const fu=P().fused||{},td=REC.filter(r=>r.n>cur),open=td.filter(r=>!fu[r.name]),done=td.filter(r=>fu[r.name]),tot={};open.forEach(r=>r.ing.forEach(i=>tot[i.n]=(tot[i.n]||0)+i.c-hv(r,i)));const nr=open.filter(ready).length,tt=Object.entries(tot).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
  if(!td.length)return `<div class="empty">No fusion droids left on this path</div>`+xfBox();
  return `<p class="fnote">Fusion droids from rebirth 41. Mark one as fused to take its ingredients off the list. Search an ingredient to see where it is used.</p>`+(open.length?`<div class="okm${nr?"":" mute"}">${nr?"&#10003; "+nr+" of "+open.length+" ready to fuse":"Tap an ingredient when you have it to track what is ready"}</div>`:"")+(tt.length?`<h2>Ingredients you still need (${tt.reduce((a,x)=>a+x[1],0)})</h2><div class="ingbox">${tt.map(([n,c])=>`<span class="ing"><i style="background:${RC[rar(n)]}"></i>${n}<b>&times;${c}</b></span>`).join("")}</div>`:open.length?`<div class="okm">&#10003; You have everything for the remaining fusions</div>`:"")+(open.length?`<h2>Fusion droids to make (${open.length})</h2><div class="grid">${open.map(fcard).join("")}</div>`:"")+(done.length?`<h2>Already fused (${done.length})</h2><div class="grid">${done.map(fcard).join("")}</div>`:"")+xfBox()}
